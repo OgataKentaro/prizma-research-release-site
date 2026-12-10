@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【合体・PRIZMA版】調査リリース｜PRIZMA</title>
+<meta name="description" content="プレスリリース × アンケート調査。メディアに取り上げられる一次データを、企画から配信まで一気通貫でつくります。">
+<style>
+:root {
+  --ink: #13233a; --ink2: #3A4656; --mute: #5B6B7F; --line: #E6EDF1; --paper: #ffffff; --paper2: #F5F8FA; --white: #fff;
+  --red: #178A6C; --red2: #EDF7F3; --blue: #0060A8; --blue2: #E6F0F8; --gold: #0060A8;
+  --mincho: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  --grad: linear-gradient(115deg, #0060A8 0%, #178A6C 55%, #12B187 100%);
+  --sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --num: "Helvetica Neue", Arial, var(--sans);
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --w: 1160px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.85 var(--sans); -webkit-font-smoothing: antialiased; font-feature-settings: "palt"; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(var(--w), 100% - 48px); margin: 0 auto; }
+.num { font-family: var(--num); font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 800 12px/1 var(--num); letter-spacing: .22em; color: var(--red); text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 24px; height: 2px; background: currentColor; }
+h2.title { font: 800 clamp(28px, 3.6vw, 44px)/1.4 var(--mincho); letter-spacing: .02em; margin: 14px 0 18px; }
+.lead { color: var(--ink2); font-size: 17px; max-width: 680px; margin: 0; }
+section { padding: 120px 0; position: relative; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+.d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 800; font-size: 15px; border: 0; cursor: pointer; transition: transform .2s var(--ease), box-shadow .2s, background .2s; white-space: nowrap; }
+.btn svg { transition: transform .25s var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+.btn:active { transform: scale(.97); }
+.btn-red { background: var(--red); color: #fff; box-shadow: 0 10px 24px -10px #178a6caa; }
+.btn-red:hover { background: #026C5F; box-shadow: 0 14px 30px -10px #178a6ccc; }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { background: #1c3150; }
+.btn-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn-line:hover { background: var(--ink); color: #fff; }
+.btn-sm { height: 42px; padding: 0 18px; font-size: 13.5px; }
+
+/* header */
+.hdr { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, box-shadow .3s; }
+.hdr.stuck { background: #ffffffe6; backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); box-shadow: 0 1px 0 var(--line); }
+.hdr .wrap { display: flex; align-items: center; height: 76px; gap: 28px; }
+.logo { display: flex; align-items: baseline; gap: 10px; font: 900 22px/1 var(--num); letter-spacing: .14em; }
+.logo i { width: 10px; height: 10px; background: var(--red); border-radius: 2px; transform: rotate(45deg) translateY(-2px); display: inline-block; }
+.logo small { font: 700 12px/1 var(--sans); letter-spacing: .08em; color: var(--mute); }
+.gnav { display: flex; gap: 26px; margin-left: auto; font-size: 14px; font-weight: 700; color: var(--ink2); }
+.gnav a { position: relative; padding: 6px 0; }
+.gnav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: right; transition: transform .3s var(--ease); }
+.gnav a:hover::after, .gnav a.cur::after { transform: scaleX(1); transform-origin: left; }
+.hcta { display: flex; gap: 10px; }
+.burger { display: none; margin-left: auto; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--ink); cursor: pointer; position: relative; }
+.burger span, .burger span::before, .burger span::after { position: absolute; left: 14px; width: 18px; height: 2px; background: #fff; border-radius: 2px; transition: transform .3s var(--ease), opacity .2s; content: ""; }
+.burger span { top: 22px; } .burger span::before { top: -6px; left: 0; } .burger span::after { top: 6px; left: 0; }
+.menu-open .burger span { background: transparent; }
+.menu-open .burger span::before { transform: translateY(6px) rotate(45deg); }
+.menu-open .burger span::after { transform: translateY(-6px) rotate(-45deg); }
+.drawer { display: none; }
+
+/* hero */
+.hero { padding: 150px 0 70px; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 44px; opacity: .45; mask-image: linear-gradient(180deg, #000 0%, transparent 80%); -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 80%); pointer-events: none; }
+.hero .hgrid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; position: relative; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 6px; font-size: 13px; font-weight: 700; color: var(--ink2); }
+.kicker b { background: var(--ink); color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 11.5px; letter-spacing: .06em; }
+.hero h1 { font: 800 clamp(40px, 5.4vw, 70px)/1.28 var(--mincho); letter-spacing: .01em; margin: 26px 0 22px; }
+.hero h1 em { font-style: normal; position: relative; white-space: nowrap; }
+.hero h1 em::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: .08em; height: .28em; background: var(--red); opacity: .22; z-index: -1; transform-origin: left; transform: scaleX(0); animation: mark 1s .7s var(--ease) forwards; }
+@keyframes mark { to { transform: scaleX(1); } }
+.hero .sub { font-size: 17px; color: var(--ink2); margin: 0 0 34px; max-width: 520px; }
+.hero .sub b { color: var(--ink); }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero .note { font-size: 12.5px; color: var(--mute); margin-top: 14px; display: flex; align-items: center; gap: 6px; }
+
+/* hero visual: news feed */
+.feed { position: relative; height: 520px; }
+.feed .col { position: absolute; inset: 0 30px 0 70px; overflow: hidden; border-radius: 22px; background: var(--paper2); mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); }
+.feed .stream { padding: 0 18px; animation: stream 26s linear infinite; }
+@keyframes stream { to { transform: translateY(-50%); } }
+.feed:hover .stream { animation-play-state: paused; }
+.ritem { background: var(--white); border-radius: 12px; padding: 14px 16px; margin: 12px 0; display: flex; gap: 12px; align-items: center; box-shadow: 0 1px 0 var(--line); opacity: .72; }
+.ritem .th { width: 46px; height: 46px; border-radius: 8px; background: #e3eaef; flex: none; }
+.ritem .ln { flex: 1; }
+.ritem .ln i { display: block; height: 8px; border-radius: 4px; background: #dde5eb; margin: 6px 0; }
+.ritem .ln i:last-child { width: 60%; }
+.ritem time { font: 700 11px var(--num); color: #9aa8b6; }
+.star { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); background: var(--white); border-radius: 20px; padding: 22px 24px 20px; box-shadow: 0 30px 60px -24px #13233a55, 0 0 0 1px #13233a10; z-index: 2; animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(calc(-50% - 8px)); } }
+.star .tag { display: inline-flex; gap: 6px; align-items: center; font-size: 11.5px; font-weight: 800; color: var(--red); background: var(--red2); border-radius: 6px; padding: 3px 9px; }
+.star h3 { font: 800 19px/1.5 var(--mincho); margin: 10px 0 14px; }
+.bars { display: grid; gap: 9px; }
+.bar { display: grid; grid-template-columns: 92px 1fr 46px; align-items: center; gap: 10px; font-size: 12px; color: var(--ink2); }
+.bar .b { height: 12px; border-radius: 6px; background: var(--paper2); overflow: hidden; }
+.bar .b i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--ink); transition: width 1.3s var(--ease); }
+.bar:first-child .b i { background: var(--red); }
+.bar .v { font: 800 13px var(--num); text-align: right; }
+.star .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 11.5px; color: var(--mute); }
+.pill { position: absolute; z-index: 3; background: var(--ink); color: #fff; border-radius: 14px; padding: 12px 16px; box-shadow: 0 16px 30px -12px #13233a88; animation: float2 7s ease-in-out infinite; }
+.pill .num { font-size: 28px; line-height: 1; display: block; }
+.pill small { font-size: 11px; color: #b9c6d3; font-weight: 700; }
+.pill.p1 { right: 0; top: 40px; }
+.pill.p2 { left: 0; top: 70px; background: var(--red); animation-delay: -3s; }
+.pill.p2 small { color: #d9f3ea; }
+@keyframes float2 { 50% { transform: translateY(-10px); } }
+
+.proof { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--white); border-radius: 20px; box-shadow: 0 1px 0 var(--line), 0 20px 40px -30px #13233a40; }
+.proof div { padding: 26px 30px; }
+  .proof .unit { font: 800 18px var(--num); margin-left: 4px; }
+  .proof span.l { display: block; margin-top: 8px; }
+.proof div + div { border-left: 1px solid var(--line); }
+.proof .num { font-size: 44px; line-height: 1; }
+.proof .num small { font-size: 18px; margin-left: 2px; }
+.proof span.l { font-size: 13px; color: var(--mute); font-weight: 700; }
+
+/* problem */
+.problem { background: var(--ink); color: #fff; overflow: hidden; }
+.problem .eyebrow { color: #7fd6b6; }
+.problem .lead { color: #b9c6d3; }
+.problem .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
+.big { font-size: clamp(64px, 9vw, 120px); line-height: 1; color: #fff; }
+.big small { font-size: .3em; font-family: var(--sans); color: #b9c6d3; margin-left: 8px; letter-spacing: 0; }
+.dots { display: grid; grid-template-columns: repeat(30, 1fr); gap: 6px; }
+.dots i { aspect-ratio: 1; border-radius: 50%; background: #ffffff1f; transition: background .4s, transform .4s; }
+.dots i.lit { background: var(--red); transform: scale(1.9); box-shadow: 0 0 0 6px #12b18733, 0 0 24px #178A6C; }
+.dots-cap { display: flex; justify-content: space-between; margin-top: 18px; font-size: 13px; color: #b9c6d3; }
+.dots-cap b { color: #fff; }
+
+/* what */
+.eq { display: grid; grid-template-columns: 1fr auto 1fr auto 1.25fr; align-items: stretch; gap: 18px; margin-top: 56px; }
+.eq .card { background: var(--white); border-radius: 20px; padding: 28px; box-shadow: 0 1px 0 var(--line); }
+.eq .op { display: grid; place-items: center; font: 300 44px/1 var(--num); color: var(--mute); }
+.eq .card h3 { font: 800 21px/1.4 var(--mincho); margin: 12px 0 8px; }
+.eq .card p { margin: 0; font-size: 14px; color: var(--ink2); }
+.eq .card.res { background: var(--ink); color: #fff; }
+.eq .card.res p { color: #b9c6d3; }
+.ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--paper2); }
+.res .ic { background: var(--red); }
+.req { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: rq; }
+.req div { border-top: 2px solid var(--ink); padding-top: 18px; counter-increment: rq; }
+.req div::before { content: "要件 0" counter(rq); font: 800 12px var(--num); letter-spacing: .12em; color: var(--red); }
+.req h4 { font: 800 18px/1.5 var(--mincho); margin: 6px 0 6px; }
+.req p { margin: 0; font-size: 13.5px; color: var(--ink2); }
+
+/* angles */
+.angles { margin-top: 72px; background: var(--white); border-radius: 24px; padding: 40px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; box-shadow: 0 1px 0 var(--line); }
+.angles h3 { font: 800 24px/1.5 var(--mincho); margin: 0 0 8px; }
+.angles > div > p { margin: 0 0 22px; color: var(--ink2); font-size: 14.5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { border: 1.5px solid var(--line); background: var(--paper); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .2s var(--ease); }
+.chips button:hover { border-color: var(--ink); }
+.chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.paper { position: relative; background: var(--paper); border-radius: 16px; padding: 26px 28px; border: 1px solid var(--line); min-height: 230px; }
+.paper .mast { display: flex; justify-content: space-between; font: 800 11px var(--num); letter-spacing: .18em; color: var(--mute); border-bottom: 3px double var(--ink); padding-bottom: 8px; }
+.paper h4 { font: 900 23px/1.5 var(--mincho); margin: 16px 0 10px; transition: opacity .25s; }
+.paper p { margin: 0; font-size: 13.5px; color: var(--ink2); transition: opacity .25s; }
+.paper .ex { position: absolute; right: 18px; bottom: 14px; font-size: 11px; color: var(--mute); }
+.paper.swap h4, .paper.swap p { opacity: 0; }
+
+/* strengths */
+.str { margin-top: 56px; display: grid; gap: 18px; }
+.srow { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 40px; padding: 40px; background: var(--white); border-radius: 24px; align-items: center; box-shadow: 0 1px 0 var(--line); transition: transform .35s var(--ease), box-shadow .35s; }
+.srow:hover { transform: translateY(-3px); box-shadow: 0 1px 0 var(--line), 0 24px 50px -30px #13233a55; }
+.srow .n { font: 800 64px/1 var(--num); color: var(--paper2); -webkit-text-stroke: 1.5px var(--ink); }
+.srow h3 { font: 800 24px/1.5 var(--mincho); margin: 0 0 10px; }
+.srow p { margin: 0; color: var(--ink2); font-size: 14.5px; }
+.srow .fig { background: var(--paper); border-radius: 16px; padding: 22px; min-height: 150px; display: grid; align-content: center; }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; font-weight: 700; }
+.flow span { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; }
+.flow i { color: var(--mute); font-style: normal; }
+.flow .who { width: 100%; margin-top: 12px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink2); }
+.flow .who b { width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 13px; }
+.mon { display: flex; align-items: baseline; gap: 10px; }
+.mon .num { font-size: 52px; line-height: 1; }
+.mon small { font-weight: 800; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tags span { font-size: 11.5px; padding: 3px 9px; border-radius: 6px; background: var(--blue2); color: var(--blue); font-weight: 700; }
+.tags span.more { background: var(--ink); color: #fff; }
+
+/* results */
+.results { background: var(--paper2); }
+.rgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 56px; }
+.case { background: var(--white); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; box-shadow: 0 1px 0 var(--line); transition: transform .35s var(--ease), box-shadow .35s; }
+.case:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -30px #13233a66; }
+.case .ind { font-size: 12px; font-weight: 800; color: var(--blue); letter-spacing: .06em; }
+.case h3 { font: 800 18px/1.55 var(--mincho); margin: 8px 0 20px; }
+.case .kpi { display: flex; gap: 22px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); }
+.case .kpi .num { font-size: 36px; line-height: 1; display: block; }
+.case .kpi .num small { font-size: 15px; margin-left: 2px; }
+.case .kpi > div > span:not(.num) { font-size: 12px; color: var(--mute); font-weight: 700; display: block; margin-top: 6px; }
+.case .kpi div:first-child .num { color: var(--red); }
+.case.wide { grid-column: span 2; display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: center; }
+.case.wide .kpi { border: 0; padding: 0; margin-top: 12px; }
+.chart { width: 100%; height: auto; }
+.chart .ln { stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 2s var(--ease); }
+.in .chart .ln { stroke-dashoffset: 0; }
+.chart .pt { opacity: 0; transition: opacity .4s; }
+.in .chart .pt { opacity: 1; transition-delay: 1.4s; }
+.fine { font-size: 12px; color: var(--mute); margin-top: 18px; }
+
+/* process */
+.tl { margin-top: 56px; display: grid; grid-template-columns: 1fr 3.4fr 1fr; gap: 14px; }
+.ph { background: var(--white); border-radius: 20px; padding: 26px; box-shadow: 0 1px 0 var(--line); }
+.ph .m { font: 800 12px var(--num); letter-spacing: .14em; color: var(--red); }
+.ph h3 { font: 800 19px/1.5 var(--mincho); margin: 6px 0 8px; }
+.ph p { margin: 0; font-size: 13.5px; color: var(--ink2); }
+.ph.loop { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+.ph.loop p { color: #b9c6d3; }
+.cycle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px; }
+.cycle div { background: #ffffff12; border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 700; position: relative; }
+.cycle div small { display: block; font: 800 10.5px var(--num); color: #7fd6b6; letter-spacing: .1em; }
+.reps { display: flex; gap: 6px; margin-top: 16px; align-items: center; font-size: 12px; color: #b9c6d3; }
+.reps i { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #ffffff40; display: grid; place-items: center; font: 800 11px var(--num); font-style: normal; color: #fff; transition: all .3s; }
+.reps i.on { background: var(--red); border-color: var(--red); }
+
+/* pricing */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 56px; align-items: stretch; }
+.plan { background: var(--white); border-radius: 24px; padding: 34px 30px; box-shadow: 0 1px 0 var(--line); position: relative; display: flex; flex-direction: column; }
+.plan h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--ink2); }
+.plan .price { margin: 10px 0 4px; display: flex; align-items: baseline; gap: 6px; }
+.plan .price .num { font-size: 52px; line-height: 1; }
+.plan .price span { font-weight: 800; }
+.plan .per { font-size: 13px; color: var(--mute); }
+.plan p { font-size: 13.5px; color: var(--ink2); margin: 18px 0 24px; }
+.plan .btn { margin-top: auto; width: 100%; }
+.plan.rec { background: var(--ink); color: #fff; transform: translateY(-12px); box-shadow: 0 30px 60px -30px #13233a99; }
+.plan.rec h3 { color: #b9c6d3; } .plan.rec .per, .plan.rec p { color: #b9c6d3; }
+.plan .badge { position: absolute; top: -13px; left: 30px; background: var(--red); color: #fff; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 4px 12px; }
+.incl { margin-top: 28px; background: var(--white); border-radius: 20px; padding: 26px 30px; display: grid; grid-template-columns: 180px 1fr; gap: 24px; box-shadow: 0 1px 0 var(--line); }
+.incl h4 { margin: 0; font: 800 17px/1.5 var(--mincho); }
+.incl ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.incl li { font-size: 13.5px; display: flex; align-items: center; gap: 6px; }
+.incl li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--red2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23178A6C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+.opt { font-size: 13px; color: var(--mute); margin-top: 16px; }
+
+/* faq */
+.faq .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; }
+.qa { border-top: 1px solid var(--line); }
+.qa:last-child { border-bottom: 1px solid var(--line); }
+.qa button { width: 100%; text-align: left; background: none; border: 0; padding: 24px 48px 24px 0; font: 800 17px/1.6 var(--sans); cursor: pointer; position: relative; display: flex; gap: 14px; }
+.qa button::before { content: "Q"; font: 800 17px/1.6 var(--num); color: var(--red); }
+.qa button::after { content: ""; position: absolute; right: 8px; top: 50%; width: 14px; height: 14px; margin-top: -10px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); transition: transform .3s var(--ease); }
+.qa.open button::after { transform: rotate(-135deg); margin-top: -2px; }
+.qa .a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
+.qa.open .a { grid-template-rows: 1fr; }
+.qa .a > div { overflow: hidden; }
+.qa .a p { margin: 0 0 24px 31px; color: var(--ink2); font-size: 15px; }
+
+/* contact */
+.contact { background: var(--ink); color: #fff; overflow: hidden; }
+.contact::before { content: ""; position: absolute; right: -200px; top: -200px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(#12b18755, transparent 65%); }
+.contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; position: relative; }
+.contact .eyebrow { color: #7fd6b6; }
+.contact .lead { color: #b9c6d3; }
+.contact ul { padding: 0; list-style: none; margin: 28px 0 0; display: grid; gap: 12px; }
+.contact li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: #dde6ee; }
+.contact li b { color: #fff; }
+.contact li::before { content: ""; flex: none; width: 22px; height: 22px; margin-top: 3px; border-radius: 50%; background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+.form { background: var(--white); color: var(--ink); border-radius: 24px; padding: 32px; box-shadow: 0 40px 80px -40px #000; }
+.ftabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper2); border-radius: 14px; padding: 4px; margin-bottom: 22px; position: relative; }
+.ftabs button { border: 0; background: none; padding: 10px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; position: relative; z-index: 1; color: var(--mute); transition: color .25s; }
+.ftabs button[aria-selected="true"] { color: var(--ink); }
+.ftabs .ind { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); background: var(--white); border-radius: 10px; box-shadow: 0 2px 8px #13233a1a; transition: transform .35s var(--ease); }
+.ftabs.r .ind { transform: translateX(100%); }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+.field label em { font-style: normal; font-size: 11px; color: var(--red); margin-left: 6px; }
+.field input, .field select, .field textarea { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--paper); font-size: 15px; transition: border-color .2s, background .2s; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--blue); background: #fff; }
+.field.err input, .field.err select { border-color: var(--red); background: var(--red2); }
+.field .msg { display: none; font-size: 12px; color: var(--red); margin-top: 4px; font-weight: 700; }
+.field.err .msg { display: block; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.only-c { display: none; }
+.form.c .only-c { display: block; }
+.form .btn { width: 100%; margin-top: 6px; }
+.done { display: none; text-align: center; padding: 30px 10px; }
+.done .ok { width: 64px; height: 64px; border-radius: 50%; background: var(--red2); margin: 0 auto 14px; display: grid; place-items: center; }
+.form.sent form { display: none; }
+.form.sent .done { display: block; animation: pop .5s var(--ease); }
+@keyframes pop { from { opacity: 0; transform: scale(.96); } }
+.priv { font-size: 11.5px; color: var(--mute); text-align: center; margin-top: 10px; }
+
+footer { background: #0c1828; color: #8b9aab; padding: 40px 0; font-size: 13px; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+footer .logo { color: #fff; }
+
+.mcta { display: none; }
+
+/* responsive */
+@media (max-width: 1080px) {
+  .gnav, .hcta { display: none; }
+  .burger { display: block; }
+  .drawer { display: block; position: fixed; inset: 76px 0 auto; background: var(--paper); padding: 10px 24px 28px; box-shadow: 0 20px 40px -20px #13233a55; transform: translateY(-12px); opacity: 0; pointer-events: none; transition: all .3s var(--ease); z-index: 49; }
+  .menu-open .drawer { transform: none; opacity: 1; pointer-events: auto; }
+  .drawer a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 800; }
+  .drawer .btn { width: 100%; margin-top: 16px; }
+}
+@media (max-width: 900px) {
+  section { padding: 84px 0; }
+  .hero { padding: 116px 0 56px; }
+  .hero .hgrid, .problem .wrap, .angles, .faq .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 40px; }
+  .feed { height: 440px; }
+  .feed .col { inset: 0 10px 0 30px; }
+  .pill.p1 { top: -6px; } .pill.p2 { top: auto; bottom: -6px; }
+  .feed { margin-top: 10px; }
+  .proof { grid-template-columns: 1fr; margin-top: 40px; }
+  .proof div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .proof div { padding: 18px 22px; }
+  .proof .num { font-size: 36px; }
+  .eq { grid-template-columns: 1fr; gap: 6px; }
+  .eq .op { font-size: 32px; padding: 2px 0; }
+  .req { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+  .angles { padding: 26px 20px; }
+  .srow { grid-template-columns: 1fr; gap: 16px; padding: 28px 22px; }
+  .srow .n { font-size: 44px; }
+  .rgrid, .plans { grid-template-columns: 1fr; }
+  .case.wide { grid-column: auto; grid-template-columns: 1fr; }
+  .tl { grid-template-columns: 1fr; }
+  .cycle { grid-template-columns: 1fr 1fr; }
+  .plan.rec { transform: none; }
+  .incl { grid-template-columns: 1fr; gap: 12px; padding: 22px; }
+  .dots { gap: 4px; }
+  .form { padding: 22px; }
+  .row2 { grid-template-columns: 1fr; gap: 0; }
+  .mcta { display: flex; gap: 8px; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; padding: 8px; background: #ffffffee; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 999px; box-shadow: 0 14px 30px -10px #13233a66; transform: translateY(140%); transition: transform .4s var(--ease); }
+  .mcta.show { transform: none; }
+  .mcta .btn { flex: 1; height: 46px; padding: 0 12px; font-size: 14px; }
+  footer { padding-bottom: 100px; }
+}
+@media (max-width: 480px) {
+  .wrap { width: calc(100% - 36px); }
+  .hero h1 { font-size: 38px; }
+  .hero .ctas .btn { flex: 1; }
+  .star { padding: 18px; }
+  .star h3 { font-size: 16.5px; }
+  .bar { grid-template-columns: 76px 1fr 40px; }
+  .pill .num { font-size: 22px; }
+  .req { grid-template-columns: 1fr; }
+  .dots { grid-template-columns: repeat(20, 1fr); }
+}
+/* ===== PRIZMA tone ===== */
+.logo { align-items: center; gap: 14px; }
+.logo img { height: 28px; width: auto; }
+.logo small { padding-left: 14px; border-left: 1px solid var(--line); color: var(--ink2); }
+h2.title, .hero h1, .star h3, .req h4, .angles h3, .paper h4, .srow h3, .case h3, .ph h3, .incl h4, #doneT { font-weight: 800; letter-spacing: .01em; }
+.hero h1 { font-size: clamp(38px, 4.8vw, 64px); line-height: 1.32; }
+.hero h1 em { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 em::after { background: var(--grad); opacity: .16; }
+.hero::before { display: none; }
+.waves { position: absolute; inset: auto 0 -40px 0; height: 520px; pointer-events: none; z-index: 0; opacity: .9; }
+.waves svg { width: 100%; height: 100%; }
+.waves path { animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translateX(-60px); } }
+.hero .wrap { position: relative; z-index: 1; }
+.eyebrow { color: #178A6C; letter-spacing: .18em; }
+.eyebrow::before { background: var(--grad); height: 3px; border-radius: 2px; }
+.btn-red { background: var(--grad); background-size: 140% 100%; background-position: 0 0; transition: background-position .4s, transform .2s, box-shadow .2s; box-shadow: 0 10px 24px -10px #0060a888; }
+.btn-red:hover { background: var(--grad); background-size: 140% 100%; background-position: 100% 0; box-shadow: 0 14px 30px -10px #178a6caa; }
+.kicker b { background: var(--grad); }
+.proof .num, .mon .num { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.problem { background: #13233a; }
+.big { background: linear-gradient(115deg, #6fb6ea, #7fd6b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dots i.lit { background: #12B187; }
+.eq .card.res { background: var(--grad); }
+.res .ic { background: #ffffff2a; }
+.srow .n { -webkit-text-stroke: 1.5px #178A6C; color: #EDF7F3; }
+.flow .who b { background: var(--grad); }
+.case .kpi div:first-child .num { color: #178A6C; }
+.ph .m { color: #178A6C; }
+.ph.loop { background: linear-gradient(135deg, #13233a, #0b4f80); }
+.reps i.on { background: #12B187; border-color: #12B187; }
+.plan.rec { background: linear-gradient(160deg, #13233a, #0b4f80); }
+.plan .badge { background: var(--grad); }
+.pill { background: #13233a; }
+.pill.p2 { background: var(--grad); }
+.star .tag { color: #026C5F; background: #EDF7F3; }
+.bar:first-child .b i { background: var(--grad); }
+.bar .b i { background: #9CC7BA; }
+.chips button[aria-pressed="true"] { background: var(--grad); border-color: transparent; }
+.contact { background: linear-gradient(160deg, #13233a 0%, #0f2f4f 100%); }
+.contact::before { background: radial-gradient(#12b18744, transparent 65%); }
+.contact .waves { inset: auto 0 0 0; height: 360px; opacity: .5; }
+.form .btn-red { box-shadow: 0 10px 24px -10px #178a6caa; }
+.gnav a::after { background: var(--grad); }
+.qa button::before { color: #178A6C; }
+::selection { background: #DCEFE8; }
+.proof, .eq .card, .angles, .srow, .case, .ph, .plan, .incl, .form, .kicker { box-shadow: 0 1px 2px #13233a0d, 0 12px 32px -18px #13233a33; border: 1px solid #E6EDF1; }
+.srow:hover, .case:hover { box-shadow: 0 2px 4px #13233a0f, 0 26px 50px -24px #13233a4d; border-color: #9CC7BA; }
+.ph.loop, .plan.rec, .eq .card.res { border-color: transparent; }
+.req div { border-top: 2px solid; border-image: var(--grad) 1; }
+.hero .proof { position: relative; z-index: 1; background: #ffffffe6; backdrop-filter: blur(6px); }
+
+/* ===== combo: illustration slots ===== */
+.artbox { position: relative; }
+.artbox .art > svg, .probart > svg, .srow .fig > svg { width: 100%; height: auto; display: block; }
+.artbox .art { border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px -30px #13233a55; border: 1px solid #E6EDF1; background: #fff; }
+.artbox .float { animation: bob 6s ease-in-out infinite; }
+.artbox .float:nth-of-type(2n) { animation-delay: -3s; }
+.artbox .wave path, .artbox .wave line { animation: wv 10s ease-in-out infinite alternate; }
+@keyframes bob { 50% { translate: 0 -8px; } }
+@keyframes wv { to { translate: -14px 6px; } }
+.artbox .pill.p1 { top: -14px; right: -14px; } .artbox .pill.p2 { top: auto; bottom: -14px; left: -14px; }
+.srow .fig { padding: 0; overflow: hidden; background: #F5F8FA; border: 1px solid #E6EDF1; }
+@media (max-width: 900px) { .artbox { margin: 14px 8px 0; } .artbox .pill { padding: 8px 11px; } .artbox .pill .num { font-size: 20px; } .artbox .pill.p1 { right: -6px; } .artbox .pill.p2 { left: -6px; } }
+
+/* ===== v3: richer requirements / angles / cases / process ===== */
+.req2 { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.rq { position: relative; background: #fff; border: 1px solid #E6EDF1; border-radius: 20px; padding: 24px 22px 20px; display: flex; flex-direction: column; overflow: hidden; transition: transform .35s var(--ease), box-shadow .35s, border-color .35s; box-shadow: 0 12px 32px -22px #13233a33; }
+.rq::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease) .2s; }
+.rq.in::before { transform: scaleX(1); }
+.rq:hover { transform: translateY(-6px); box-shadow: 0 28px 50px -26px #13233a55; border-color: #9CC7BA; }
+.rq-top { display: flex; justify-content: space-between; align-items: center; }
+.rq-no { font: 800 12px var(--num); letter-spacing: .14em; color: #178A6C; }
+.rq-ic { width: 40px; height: 40px; border-radius: 12px; background: #EDF7F3; display: grid; place-items: center; transition: background .3s, transform .4s var(--ease); }
+.rq-ic svg { width: 21px; height: 21px; fill: none; stroke: #178A6C; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+.rq:hover .rq-ic { background: var(--grad); transform: rotate(-8deg) scale(1.08); }
+.rq:hover .rq-ic svg { stroke: #fff; }
+.rq h4 { font: 800 18px/1.5 var(--mincho); margin: 16px 0 6px; }
+.rq > p { margin: 0 0 18px; font-size: 13.5px; color: var(--ink2); }
+.rq-viz { margin-top: auto; background: #F5F8FA; border-radius: 14px; padding: 14px; min-height: 128px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.rq-cap { font-size: 12.5px; color: var(--ink2); display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.rq-cap b { font: 800 17px var(--num); color: #13233a; }
+.rq-cap small { margin-left: auto; font-size: 10.5px; color: var(--mute); }
+.ndots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; }
+.ndots i { aspect-ratio: 1; border-radius: 50%; background: #d5dee6; transition: background .3s; }
+.ndots i.on { background: #178A6C; }
+.ndots i.on:nth-child(3n) { background: #0060A8; }
+.hl { position: relative; height: 62px; }
+.hl span { position: absolute; left: 0; right: 0; padding: 8px 10px; border-radius: 9px; font-size: 13px; font-weight: 800; transition: all .6s var(--ease); }
+.hl-b { top: 0; background: #fff; color: var(--mute); border: 1px dashed #c3ceda; }
+.hl-a { top: 30px; background: var(--grad); color: #fff; opacity: 0; transform: translateY(8px); box-shadow: 0 10px 18px -10px #0060a888; }
+.rq.flip .hl-b { text-decoration: line-through; opacity: .55; transform: translateY(-4px) scale(.96); }
+.rq.flip .hl-a { opacity: 1; transform: none; }
+.fun { display: grid; gap: 6px; justify-items: center; }
+.fun i { display: block; height: 22px; width: 0; border-radius: 6px; background: linear-gradient(90deg, #9CC7BA, #178A6C); position: relative; transition: width 1s var(--ease); }
+.fun i:nth-child(2) { transition-delay: .15s; opacity: .8; } .fun i:nth-child(3) { transition-delay: .3s; background: var(--grad); }
+.rq.in .fun i { width: var(--w); }
+.fun i span { position: absolute; inset: 0; display: grid; place-items: center; font: 800 11.5px var(--sans); color: #fff; white-space: nowrap; }
+.net { position: relative; height: 70px; }
+.net i { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #9CC7BA; transform: scale(0); transition: transform .5s var(--ease); }
+.net i.c { width: 22px; height: 22px; background: var(--grad); left: calc(50% - 11px); top: 24px; box-shadow: 0 0 0 6px #12b18722; }
+.rq.in .net i { transform: scale(1); }
+.net svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.net line { stroke: #9CC7BA; stroke-width: 1; stroke-dasharray: 60; stroke-dashoffset: 60; transition: stroke-dashoffset 1s var(--ease) .3s; }
+.rq.in .net line { stroke-dashoffset: 0; }
+
+/* angles v3 */
+.chips button { position: relative; transition: transform .25s var(--ease), background .25s, color .25s, border-color .25s, box-shadow .25s; }
+.chips button:hover { transform: translateY(-3px); box-shadow: 0 8px 16px -10px #13233a66; border-color: #178A6C; }
+.chips button:active { transform: scale(.94); }
+.chips button.seen::after { content: "✓"; position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; background: #12B187; color: #fff; font-size: 10.5px; display: grid; place-items: center; animation: popin .35s var(--ease); }
+.chips button[aria-pressed="true"]::after { background: #fff; color: #178A6C; }
+.chips.hint button:not([aria-pressed="true"]):not(.seen) { animation: nudge 2.4s ease-in-out infinite; }
+.chips.hint button:nth-child(2n) { animation-delay: .3s !important; } .chips.hint button:nth-child(3n) { animation-delay: .6s !important; }
+@keyframes nudge { 0%, 80%, 100% { transform: none; } 88% { transform: translateY(-3px); } }
+@keyframes popin { from { transform: scale(0); } }
+.seen { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 12.5px; color: var(--mute); font-weight: 700; }
+.seen-bar { flex: 0 0 140px; height: 6px; border-radius: 3px; background: #E6EDF1; overflow: hidden; }
+.seen-bar i { display: block; height: 100%; width: 0; background: var(--grad); transition: width .5s var(--ease); }
+.seen.done span { color: #178A6C; }
+.paper { display: flex; flex-direction: column; overflow: hidden; }
+.ptag { margin-top: 14px; display: inline-flex; align-self: flex-start; font-size: 11.5px; font-weight: 800; color: #026C5F; background: #EDF7F3; border-radius: 999px; padding: 3px 10px; }
+.paper h4 { margin: 10px 0 12px; min-height: 2.9em; }
+.paper h4 .w { display: inline-block; opacity: 0; transform: translateY(10px); animation: wordin .5s var(--ease) forwards; }
+@keyframes wordin { to { opacity: 1; transform: none; } }
+.pchart { display: flex; align-items: flex-end; gap: 8px; height: 64px; padding: 0 2px 4px; border-bottom: 1px solid #E6EDF1; margin-bottom: 12px; }
+.pchart div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
+.pchart i { display: block; width: 100%; border-radius: 5px 5px 0 0; background: #c9dfd8; height: 0; transition: height .7s var(--ease); }
+.pchart div.hi i { background: var(--grad); }
+.pchart small { font-size: 10px; color: var(--mute); white-space: nowrap; }
+.pfoot { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.pbtn { border: 0; cursor: pointer; border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 800; background: #13233a; color: #fff; transition: transform .2s var(--ease), background .2s; }
+.pbtn:hover { transform: translateY(-2px); background: #1c3150; }
+.pbtn b { font-family: var(--num); margin: 0 2px; color: #7fd6b6; }
+.pbtn.ghost { background: #EDF7F3; color: #026C5F; }
+.pbtn.ghost:hover { background: #DCEFE8; }
+.autobar { height: 3px; background: #E6EDF1; border-radius: 2px; margin-top: 14px; overflow: hidden; }
+.autobar i { display: block; height: 100%; width: 0; background: var(--grad); }
+.autobar.run i { animation: autob 4.5s linear forwards; }
+.autobar.off { visibility: hidden; }
+@keyframes autob { to { width: 100%; } }
+.paper .ex { position: static; margin-top: 10px; align-self: flex-end; }
+
+/* cases v3 */
+.case.acc { padding: 0; display: flex; flex-direction: column; }
+.rgrid { grid-auto-flow: row dense; }
+.case-h { all: unset; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; flex: 1 1 auto; padding: 28px; cursor: pointer; border-radius: 20px; }
+.case.open .case-h { flex: 0 0 auto; }
+.case-h:focus-visible { outline: 3px solid #0060A8; outline-offset: -3px; }
+.case.acc .kpi { margin-top: auto; }
+.case.wide .case-h { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: center; }
+.case.wide.acc { grid-template-columns: none; align-items: stretch; gap: 0; }
+.more { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 12.5px; font-weight: 800; color: #178A6C; }
+.more i { width: 22px; height: 22px; border-radius: 50%; background: #EDF7F3; position: relative; transition: transform .35s var(--ease), background .3s; }
+.more i::before, .more i::after { content: ""; position: absolute; left: 6px; right: 6px; top: 10px; height: 2px; background: #178A6C; border-radius: 1px; transition: transform .35s var(--ease), background .3s; }
+.more i::after { transform: rotate(90deg); }
+.case:hover .more i { background: #DCEFE8; }
+.case.open .more i { background: var(--grad); transform: rotate(180deg); }
+.case.open .more i::before, .case.open .more i::after { background: #fff; }
+.case.open .more i::after { transform: rotate(0); }
+.case-d { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+.case-d > div { overflow: hidden; padding: 0 28px; }
+.case.open .case-d { grid-template-rows: 1fr; }
+.case.open .case-d > div { padding-bottom: 26px; }
+.case.open { grid-column: 1 / -1; border-color: #9CC7BA; }
+.case.open:hover { transform: none; }
+.dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding-top: 20px; border-top: 1px dashed #c9d6df; }
+.dd { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; font-size: 14px; }
+.dd dt { color: var(--mute); font-weight: 700; font-size: 12.5px; padding-top: 2px; }
+.dd dd { margin: 0; font-weight: 700; }
+.vs { background: #F5F8FA; border-radius: 14px; padding: 16px 18px; }
+.vs-l { font-size: 12px; font-weight: 800; color: var(--mute); margin-bottom: 10px; }
+.vs-row { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 10px; font-size: 12px; margin: 8px 0; color: var(--ink2); }
+.vs-row b { font: 800 15px var(--num); text-align: right; }
+.vs-row.hi b { color: #178A6C; }
+.vs-b { height: 12px; background: #e3eaef; border-radius: 6px; overflow: hidden; }
+.vs-b i { display: block; height: 100%; width: 0; border-radius: 6px; background: #9CC7BA; transition: width 1s var(--ease) .25s; }
+.vs-row.hi .vs-b i { background: var(--grad); }
+.case.open .vs-b i { width: var(--w); }
+.note2 { margin: 10px 0 0; font-size: 11.5px; color: var(--mute); }
+.s7 { display: flex; gap: 6px; }
+.s7 i { flex: 1; aspect-ratio: 1; max-width: 44px; border-radius: 10px; background: #e3eaef; display: grid; place-items: center; font: 800 13px var(--num); font-style: normal; color: var(--mute); }
+.case.open .s7 i { animation: s7 .5s var(--ease) var(--d) forwards; }
+@keyframes s7 { to { background: #178A6C; color: #fff; transform: translateY(-3px); } }
+.streak7 { background: #F5F8FA; border-radius: 14px; padding: 16px 18px; }
+.flow3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; align-self: center; }
+.flow3 span { background: #F5F8FA; border: 1px solid #E6EDF1; border-radius: 10px; padding: 10px 14px; font-weight: 800; font-size: 13.5px; }
+.flow3 span.hi { background: var(--grad); color: #fff; border-color: transparent; }
+.flow3 i { font-style: normal; color: var(--mute); }
+.dlink { display: inline-block; margin-top: 18px; font-size: 13px; font-weight: 800; color: #0060A8; border-bottom: 1px solid #0060A855; }
+.dlink:hover { border-color: #0060A8; }
+.xcase { display: none !important; }
+.rgrid.all .xcase { display: flex !important; animation: rise .6s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.moreall { text-align: center; margin-top: 26px; }
+
+/* process v3: expanding panels */
+.tl2 { margin-top: 56px; display: flex; gap: 14px; align-items: stretch; }
+.ph2 { flex: 1 1 0; min-width: 0; background: #fff; border: 1px solid #E6EDF1; border-radius: 20px; box-shadow: 0 12px 32px -22px #13233a33; transition: flex-grow .6s var(--ease), border-color .3s, box-shadow .3s; overflow: hidden; }
+.ph2.open { flex-grow: 3.2; }
+.ph2:not(.open):hover { border-color: #9CC7BA; box-shadow: 0 24px 44px -24px #13233a55; }
+.ph2-h { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 26px 26px 18px; cursor: pointer; }
+.ph2-h:focus-visible { outline: 3px solid #0060A8; outline-offset: -3px; border-radius: 20px; }
+.ph2 .m { font: 800 12px var(--num); letter-spacing: .14em; color: #178A6C; }
+.ph2 h3 { font: 800 19px/1.5 var(--mincho); margin: 6px 0 8px; }
+.ph2-h p { margin: 0; font-size: 13.5px; color: var(--ink2); }
+.ph2 .tap { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 12px; font-weight: 800; color: #178A6C; }
+.ph2 .tap i { width: 22px; height: 22px; border-radius: 50%; background: #EDF7F3; display: grid; place-items: center; font-style: normal; transition: transform .4s var(--ease); }
+.ph2.open .tap { display: none; }
+.ph2:not(.open) .ph2-h:hover .tap i { transform: rotate(90deg); background: #DCEFE8; }
+.ph2-d { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
+.ph2.open .ph2-d { grid-template-rows: 1fr; }
+.ph2-d > div { overflow: hidden; }
+.ph2-in { padding: 0 26px 24px; opacity: 0; transform: translateY(8px); transition: opacity .4s .15s, transform .5s var(--ease) .15s; }
+.ph2.open .ph2-in { opacity: 1; transform: none; }
+.ph2.loop { background: linear-gradient(135deg, #13233a, #0b4f80); color: #fff; border-color: transparent; }
+.ph2.loop .m { color: #7fd6b6; }
+.ph2.loop .ph2-h p { color: #b9c6d3; }
+.ph2.loop .tap { color: #7fd6b6; } .ph2.loop .tap i { background: #ffffff1a; }
+.steps { list-style: none; counter-reset: st; margin: 0; padding: 0; display: grid; gap: 10px; }
+.steps li { counter-increment: st; display: grid; grid-template-columns: 34px 1fr; gap: 2px 12px; padding: 12px 14px; background: #F5F8FA; border-radius: 12px; }
+.steps li::before { content: counter(st); grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; background: var(--grad); color: #fff; display: grid; place-items: center; font: 800 13px var(--num); }
+.steps b { font-size: 14px; } .steps span { font-size: 12.5px; color: var(--ink2); }
+.outs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 14px; font-size: 12px; color: var(--mute); font-weight: 700; }
+.outs em { font-style: normal; background: #EDF7F3; color: #026C5F; border-radius: 999px; padding: 3px 10px; font-weight: 800; }
+.cyc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cyc button { border: 1px solid #ffffff22; background: #ffffff12; color: #fff; border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 800; text-align: left; cursor: pointer; transition: all .25s var(--ease); }
+.cyc button small { display: block; font: 800 10.5px var(--num); color: #7fd6b6; letter-spacing: .1em; }
+.cyc button:hover { background: #ffffff22; transform: translateY(-2px); }
+.cyc button.on { background: #fff; color: #13233a; }
+.cyc button.on small { color: #178A6C; }
+.cyc-d { margin-top: 12px; background: #ffffff10; border: 1px solid #ffffff1f; border-radius: 14px; padding: 16px 18px; min-height: 104px; }
+.cyc-d h5 { margin: 0 0 6px; font-size: 15px; }
+.cyc-d p { margin: 0; font-size: 13px; color: #d5e0ea; }
+.cyc-d .chip2 { display: inline-block; margin: 10px 6px 0 0; font-size: 11.5px; font-weight: 800; color: #7fd6b6; border: 1px solid #7fd6b655; border-radius: 999px; padding: 2px 10px; }
+.cyc-d.sw { animation: rise .4s var(--ease); }
+.ph2.loop .reps { margin-top: 14px; }
+
+@media (max-width: 900px) {
+  .req2 { grid-template-columns: 1fr 1fr; }
+  .dgrid { grid-template-columns: 1fr; gap: 18px; }
+  .case.wide .case-h { grid-template-columns: 1fr; }
+  .tl2 { flex-direction: column; }
+  .ph2.open { flex-grow: 1; }
+  .cyc { grid-template-columns: 1fr 1fr; }
+  .vs-row { grid-template-columns: 96px 1fr 44px; }
+}
+@media (max-width: 560px) { .req2 { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="PRIZMA 調査リリース トップ"><img src="logo.png" alt="PRIZMA" width="118" height="28"><small>調査リリース</small></a>
+    <nav class="gnav" aria-label="ページ内メニュー">
+      <a href="#what">調査リリースとは</a><a href="#strength">強み</a><a href="#results">実績</a><a href="#process">進め方</a><a href="#price">料金</a><a href="#faq">よくある質問</a>
+    </nav>
+    <div class="hcta"><a class="btn btn-line btn-sm" href="#contact" data-tab="c">無料相談</a><a class="btn btn-red btn-sm" href="#contact" data-tab="d">資料ダウンロード</a></div>
+    <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span></button>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="#what">調査リリースとは</a><a href="#strength">強み</a><a href="#results">実績</a><a href="#process">進め方</a><a href="#price">料金</a><a href="#faq">よくある質問</a>
+    <a class="btn btn-red" href="#contact" data-tab="d">資料ダウンロード</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="waves" data-waves="hero" aria-hidden="true"></div>
+  <div class="wrap hgrid">
+    <div>
+      <span class="kicker reveal"><b>調査リリース</b>プレスリリース × アンケート調査</span>
+      <h1 class="reveal d1">その数字が、<br><em>明日のニュース</em>に<br>なる。</h1>
+      <p class="sub reveal d2">1日1,500件以上のリリースが流れていく中で、記者が手を止めるのは「まだ誰も知らない数字」です。PRIZMAは、<b>1,520万人のモニター</b>への調査から、メディアに取り上げられる一次データを企画・配信まで一気通貫でつくります。</p>
+      <div class="ctas reveal d3">
+        <a class="btn btn-red" href="#contact" data-tab="d">資料ダウンロード<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn btn-line" href="#contact" data-tab="c">無料で相談する</a>
+      </div>
+      <p class="note reveal d3"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>資料は入力後すぐにダウンロードできます（デモ）</p>
+    </div>
+
+    <div class="artbox reveal d2">
+      <div class="art" id="artHero"></div>
+      <div class="pill p1" aria-hidden="true"><span class="num">60<small style="font-size:14px">転載+</small></span><small>支援リリースの平均転載数</small></div>
+      <div class="pill p2" aria-hidden="true"><span class="num">1,520<small style="font-size:14px">万人</small></span><small>連携モニター</small></div>
+    </div>
+</div>
+  </div>
+  <div class="wrap">
+    <div class="proof reveal">
+      <div><span class="num" data-count="1000">0</span><span class="unit">社以上</span><span class="l">調査リリースの支援実績</span></div>
+      <div><span class="num" data-count="1520">0</span><span class="unit">万人</span><span class="l">国内最大級のモニター</span></div>
+      <div><span class="num" data-count="60">0</span><span class="unit">転載以上</span><span class="l">支援リリースの平均転載数</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow reveal">Problem</span>
+      <div class="big num reveal d1"><span data-count="1500">0</span><small>件以上 / 日</small></div>
+      <h2 class="title reveal d2">そのリリース、<br>読まれる前に流れていませんか。</h2>
+      <p class="lead reveal d3">PR TIMESには毎月およそ46,000件、1日1,500件以上の新着リリースが届きます。新商品やサービスの「お知らせ」だけでは、編集者の目に留まる前に埋もれてしまう。必要なのは、記者が記事にしたくなる<b style="color:#fff">ニュースの種</b>です。</p>
+    </div>
+    <div class="reveal d2">
+      <div class="probart" id="artProb"></div>
+      <div class="dots-cap"><span>1日1,500件以上のリリースの山から</span><span>記者が拾い上げるのは、<b style="color:#7fd6b6">ほんの一握り</b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT -->
+<section id="what">
+  <div class="wrap">
+    <span class="eyebrow reveal">What is</span>
+    <h2 class="title reveal d1">調査リリースとは、<br>「ニュースになる一次データ」を届けるリリース。</h2>
+    <p class="lead reveal d2">自社で実施したアンケート調査の結果を、グラフと記事原稿にまとめて配信します。どこにもない数字は、メディアにとって記事の根拠になり、企業にとっては信頼の素材として残り続けます。</p>
+    <div class="eq">
+      <div class="card reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#13233a" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>プレスリリース</h3><p>配信網を通じて、メディアに直接届けるニュース原稿。</p></div>
+      <div class="op">×</div>
+      <div class="card reveal d1"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#13233a" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>アンケート調査</h3><p>テーマに合わせた対象者へ、N=1,000規模で聞く独自調査。</p></div>
+      <div class="op">=</div>
+      <div class="card res reveal d2"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg></div><h3>ニュースになる一次データ</h3><p>記事に引用され、転載され、検索にも資料にも残り続ける自社だけの数字。</p></div>
+    </div>
+
+    <div class="req2">
+      <article class="rq reveal" data-rq="n">
+        <div class="rq-top"><span class="rq-no">要件 01</span><span class="rq-ic"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></svg></span></div>
+        <h4>十分なN数</h4><p>広い層を対象にするならN=1,000が目安。数字の説得力が、掲載の判断を左右します。</p>
+        <div class="rq-viz"><div class="ndots" aria-hidden="true"></div><div class="rq-cap"><b><span data-count="1000">0</span></b> 人に聞く<small>1点＝10人</small></div></div>
+      </article>
+      <article class="rq reveal d1" data-rq="a">
+        <div class="rq-top"><span class="rq-no">要件 02</span><span class="rq-ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z"/></svg></span></div>
+        <h4>メディアに響く切り口</h4><p>同じ調査でも、問いの立て方ひとつで記事になるかが変わります。</p>
+        <div class="rq-viz"><div class="hl"><span class="hl-b">○○に関する意識調査</span><span class="hl-a">「〇〇派」が初めて過半数に</span></div><div class="rq-cap">問いの立て方で、<b>見出し</b>が変わる<small>例</small></div></div>
+      </article>
+      <article class="rq reveal d2" data-rq="m">
+        <div class="rq-top"><span class="rq-no">要件 03</span><span class="rq-ic"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></span></div>
+        <h4>テーマに合うメディア選定</h4><p>約1万媒体の配信網から、テーマに合う約300媒体を手作業で選びます。</p>
+        <div class="rq-viz"><div class="fun"><i style="--w:100%"><span>約1万媒体</span></i><i style="--w:62%"></i><i style="--w:34%"><span>約300媒体</span></i></div><div class="rq-cap">届くべき<b>編集部</b>に絞って届ける</div></div>
+      </article>
+      <article class="rq reveal d3" data-rq="r">
+        <div class="rq-top"><span class="rq-no">要件 04</span><span class="rq-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg></span></div>
+        <h4>メディアリレーション</h4><p>メディア担当者1,000名以上とのつながりで、掲載の後押しをします（オプション）。</p>
+        <div class="rq-viz"><div class="net" aria-hidden="true"></div><div class="rq-cap"><b><span data-count="1000">0</span>名</b>以上のメディア担当者</div></div>
+      </article>
+    </div>
+
+    <div class="angles reveal">
+      <div>
+        <span class="eyebrow">9 Angles</span>
+        <h3 style="margin-top:10px">記者が手を止める、9つの切り口。</h3>
+        <p>企画は、メディアに響く9つの観点から組み立てます。タグを押すと、その切り口で作った見出しの例が出てきます。</p>
+        <div class="chips" id="chips" role="group" aria-label="切り口を選ぶ"></div>
+        <div class="seen"><div class="seen-bar"><i id="seenBar"></i></div><span id="seenTxt">0 / 9 の切り口を見ました</span></div>
+      </div>
+      <div class="paper" id="paper" aria-live="polite">
+        <div class="mast"><span>THE DAILY DATA</span><span id="pdate"></span></div>
+        <div class="ptag" id="ptag"></div>
+        <h4 id="ph"></h4>
+        <div class="pchart" id="pchart" aria-hidden="true"></div>
+        <p id="pp"></p>
+        <div class="pfoot"><button type="button" id="pnext" class="pbtn">この切り口の別の例 <b id="pidx">1/3</b> ↻</button><button type="button" id="pshuf" class="pbtn ghost">ランダム 🎲</button></div>
+        <div class="autobar" id="autobar"><i></i></div>
+        <span class="ex">※ 見出しとグラフはすべて説明用の架空の例です</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTH -->
+<section id="strength" style="padding-top:40px">
+  <div class="wrap">
+    <span class="eyebrow reveal">Strength</span>
+    <h2 class="title reveal d1">PRIZMAが選ばれる、4つの理由。</h2>
+    <div class="str">
+      <article class="srow reveal">
+        <div class="n">01</div>
+        <div><h3>聞きたい人に、聞ける。<br>強力なリサーチ基盤</h3><p>国内最大級、1,520万人のモニターと連携。42項目の属性で対象者を絞り込めるので、ニッチなテーマでも調査が成り立ちます。</p></div>
+        <div class="fig" data-art="s1"></div>
+      </article>
+      <article class="srow reveal">
+        <div class="n">02</div>
+        <div><h3>記事になる原稿を書ける。<br>メディア運営で培った制作力</h3><p>グループで自社メディアを運営してきた編集ノウハウを、リリース原稿とグラフに活かします。「読まれる見出し」の感覚が、制作陣の手に残っています。</p></div>
+        <div class="fig" data-art="s2"></div>
+      </article>
+      <article class="srow reveal">
+        <div class="n">03</div>
+        <div><h3>最初から最後まで、ひとりが見る。<br>一気通貫の支援体制</h3><p>企画から調査設計、集計、原稿、配信、レポートまでを専属ディレクターが担当します。目的がぶれず、N数が足りないときも伝えたいことから逆算して、その場で設計し直せます。</p></div>
+        <div class="fig" data-art="s3"></div>
+      </article>
+      <article class="srow reveal">
+        <div class="n">04</div>
+        <div><h3>届けたい記者に、届ける。<br>メディアリレーション</h3><p>メディア担当者1,000名以上とのつながりを活かし、テーマに合う編集部へのアプローチを後押しします（オプション）。</p></div>
+        <div class="fig" data-art="s4"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results" id="results">
+  <div class="wrap">
+    <span class="eyebrow reveal">Results</span>
+    <h2 class="title reveal d1">1本の調査が、<br>これだけのメディアに広がりました。</h2>
+    <p class="lead reveal d2">支援したリリースの平均転載数は60以上。業界や規模を問わず、100前後の転載に届く事例も生まれています。</p>
+    <div class="rgrid">
+      <article class="case acc reveal  "><button type="button" class="case-h" aria-expanded="false"><span class="ind">人材・HR</span><h3>「働き方 × リモートワーク」調査</h3>
+        <div class="kpi"><div><span class="num"><span data-count="93">0</span></span><span>転載</span></div><div><span class="num">約<span data-count="263">0</span><small>万円</small></span><span>広告換算</span></div></div><span class="more">詳しく見る<i></i></span></button>
+        <div class="case-d"><div><div class="dgrid"><dl class="dd"><dt>調査テーマ</dt><dd>働き方 × リモートワーク</dd><dt>転載数</dt><dd>93転載</dd><dt>広告換算</dt><dd>2,626,300円</dd></dl><div class="vs"><div class="vs-l">平均転載数との比較</div><div class="vs-row"><span>PRIZMA支援リリースの平均</span><div class="vs-b"><i style="--w:50%"></i></div><b>60+</b></div><div class="vs-row hi"><span>この事例</span><div class="vs-b"><i style="--w:78%"></i></div><b>93</b></div></div></div><a class="dlink" href="#contact" data-tab="d">事例の詳しい内容はサービス資料で →</a></div></div></article>
+      <article class="case acc reveal d1 "><button type="button" class="case-h" aria-expanded="false"><span class="ind">中古車買取</span><h3>「副業で稼ぐ方法」調査</h3>
+        <div class="kpi"><div><span class="num"><span data-count="101">0</span></span><span>転載</span></div><div><span class="num">約<span data-count="469">0</span><small>万円</small></span><span>広告換算</span></div></div><span class="more">詳しく見る<i></i></span></button>
+        <div class="case-d"><div><div class="dgrid"><dl class="dd"><dt>調査テーマ</dt><dd>副業で稼ぐ方法</dd><dt>転載数</dt><dd>101転載</dd><dt>広告換算</dt><dd>4,691,600円</dd></dl><div class="vs"><div class="vs-l">平均転載数との比較</div><div class="vs-row"><span>PRIZMA支援リリースの平均</span><div class="vs-b"><i style="--w:50%"></i></div><b>60+</b></div><div class="vs-row hi"><span>この事例</span><div class="vs-b"><i style="--w:84%"></i></div><b>101</b></div></div></div><a class="dlink" href="#contact" data-tab="d">事例の詳しい内容はサービス資料で →</a></div></div></article>
+      <article class="case acc reveal d2 "><button type="button" class="case-h" aria-expanded="false"><span class="ind">BtoB</span><h3>7配信連続で、Yahoo!ニュースに掲載</h3>
+        <div class="kpi"><div><span class="num"><span data-count="109">0</span></span><span>転載 / 1配信</span></div><div><span class="num">約<span data-count="1400">0</span><small>万円</small></span><span>広告換算 / 1配信</span></div></div><span class="more">詳しく見る<i></i></span></button>
+        <div class="case-d"><div><div class="dgrid"><dl class="dd"><dt>掲載</dt><dd>7配信連続でYahoo!ニュースに掲載</dd><dt>転載数</dt><dd>1配信あたり109転載</dd><dt>広告換算</dt><dd>1配信あたり約1,400万円</dd></dl><div class="streak7"><div class="vs-l">7配信連続の掲載</div><div class="s7"><i style="--d:0.0s">1</i><i style="--d:0.12s">2</i><i style="--d:0.24s">3</i><i style="--d:0.36s">4</i><i style="--d:0.48s">5</i><i style="--d:0.6s">6</i><i style="--d:0.72s">7</i></div></div></div><a class="dlink" href="#contact" data-tab="d">事例の詳しい内容はサービス資料で →</a></div></div></article>
+      <article class="case acc wide reveal"><button type="button" class="case-h" aria-expanded="false">
+        <div><span class="ind">クリーニング ／ 月1配信</span><h3>配信を重ねるほど、<br>ドメインの評価と自然検索が伸びた</h3>
+          <div class="kpi"><div><span class="num">DR<span data-count="63">0</span></span><span>44から上昇</span></div><div><span class="num">22.8<small>万/月</small></span><span>自然検索（最大）</span></div></div>
+          <span class="more">詳しく見る<i></i></span></div>
+        <svg class="chart" viewBox="0 0 420 200" role="img" aria-label="ドメインレーティングの推移：配信前44、1本目配信後46、1年後54、現在63">
+          <g stroke="#E6EDF1"><path d="M40 30h360M40 80h360M40 130h360M40 170h360"/></g>
+          <g font-size="11" fill="#5B6B7F" font-family="Helvetica Neue, Arial"><text x="10" y="34">70</text><text x="10" y="84">60</text><text x="10" y="134">50</text><text x="10" y="174">40</text></g>
+          <path class="ln" d="M60 150 L170 140 L280 100 L390 55" fill="none" stroke="#178A6C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="pt" font-family="Helvetica Neue, Arial" font-weight="800" font-size="13" fill="#13233a" text-anchor="middle">
+            <circle cx="60" cy="150" r="6" fill="#fff" stroke="#13233a" stroke-width="3"/><text x="60" y="176">44</text>
+            <circle cx="170" cy="140" r="6" fill="#fff" stroke="#13233a" stroke-width="3"/><text x="170" y="166">46</text>
+            <circle cx="280" cy="100" r="6" fill="#fff" stroke="#13233a" stroke-width="3"/><text x="280" y="126">54</text>
+            <circle cx="390" cy="55" r="8" fill="#178A6C"/><text x="390" y="40" fill="#178A6C" font-size="16">63</text></g>
+          <g font-size="11" fill="#5B6B7F" text-anchor="middle"><text x="60" y="196">配信前</text><text x="170" y="196">1本目配信後</text><text x="280" y="196">1年後</text><text x="390" y="196">現在</text></g>
+        </svg></button>
+        <div class="case-d"><div><div class="dgrid"><dl class="dd"><dt>配信頻度</dt><dd>月1回</dd><dt>ドメインレーティング</dt><dd>44 → 46（1本目配信後）→ 54（1年後）→ 63</dd><dt>自然検索流入</dt><dd>月1.1万 → 最大 月22.8万</dd></dl><div class="vs"><div class="vs-l">自然検索流入（月間）</div><div class="vs-row"><span>配信前</span><div class="vs-b"><i style="--w:5%"></i></div><b>1.1万</b></div><div class="vs-row hi"><span>最大</span><div class="vs-b"><i style="--w:100%"></i></div><b>22.8万</b></div><p class="note2">約20倍。ahrefs調べ（2023年3月15日時点）。他の施策の影響を含む可能性があります。</p></div></div><a class="dlink" href="#contact" data-tab="d">事例の詳しい内容はサービス資料で →</a></div></div></article>
+      <article class="case acc reveal d1 "><button type="button" class="case-h" aria-expanded="false"><span class="ind">SaaS</span><h3>リリースからホワイトペーパーへ。<br>商談まで生まれた</h3>
+        <div class="kpi"><div><span class="num"><span data-count="100">0</span></span><span>転載 / 1配信</span></div><div><span class="num">約<span data-count="125">0</span><small>万円</small></span><span>広告換算</span></div></div><span class="more">詳しく見る<i></i></span></button>
+        <div class="case-d"><div><div class="dgrid"><dl class="dd"><dt>転載数</dt><dd>1配信あたり100転載</dd><dt>広告換算</dt><dd>約125万円</dd><dt>その後</dt><dd>調査データをホワイトペーパーにし、そこから商談が生まれた</dd></dl><div class="flow3"><span>調査リリース</span><i>→</i><span>ホワイトペーパー</span><i>→</i><span class="hi">商談</span></div></div><a class="dlink" href="#contact" data-tab="d">事例の詳しい内容はサービス資料で →</a></div></div></article>
+      <article class="case acc reveal  xcase"><button type="button" class="case-h" aria-expanded="false"><span class="ind">商業施設（アウトレット）</span><h3>大手商業施設の調査リリース</h3>
+        <div class="kpi"><div><span class="num"><span data-count="70">0</span>+</span><span>転載 / 1配信</span></div><div><span class="num"><span data-count="200">0</span>+<small>万円</small></span><span>広告換算</span></div></div><span class="more">詳しく見る<i></i></span></button>
+        <div class="case-d"><div><div class="dgrid"><dl class="dd"><dt>転載数</dt><dd>1配信あたり70転載以上</dd><dt>広告換算</dt><dd>200万円以上</dd></dl><div class="vs"><div class="vs-l">平均転載数との比較</div><div class="vs-row"><span>PRIZMA支援リリースの平均</span><div class="vs-b"><i style="--w:50%"></i></div><b>60+</b></div><div class="vs-row hi"><span>この事例</span><div class="vs-b"><i style="--w:58%"></i></div><b>70</b></div></div></div><a class="dlink" href="#contact" data-tab="d">事例の詳しい内容はサービス資料で →</a></div></div></article>
+      <article class="case acc reveal d1 xcase"><button type="button" class="case-h" aria-expanded="false"><span class="ind">システム系 ／ 月1配信</span><h3>小さなドメインでも、配信で育つ</h3>
+        <div class="kpi"><div><span class="num">DR<span data-count="28">0</span></span><span>11から上昇</span></div><div><span class="num">4.9<small>万/月</small></span><span>自然検索（最大）</span></div></div><span class="more">詳しく見る<i></i></span></button>
+        <div class="case-d"><div><div class="dgrid"><dl class="dd"><dt>配信頻度</dt><dd>月1回</dd><dt>ドメインレーティング</dt><dd>11 → 14（1本目配信後）→ 20（1年後）→ 28</dd><dt>自然検索流入</dt><dd>月1,000 → 最大 月4.9万</dd></dl><div class="vs"><div class="vs-l">自然検索流入（月間）</div><div class="vs-row"><span>配信前</span><div class="vs-b"><i style="--w:2%"></i></div><b>0.1万</b></div><div class="vs-row hi"><span>最大</span><div class="vs-b"><i style="--w:100%"></i></div><b>4.9万</b></div><p class="note2">ahrefs調べ（2023年3月15日時点）。他の施策の影響を含む可能性があります。</p></div></div><a class="dlink" href="#contact" data-tab="d">事例の詳しい内容はサービス資料で →</a></div></div></article>
+    </div>
+    <div class="moreall"><button type="button" class="btn btn-line" id="moreCases" aria-expanded="false">ほかの事例も見る（＋2件）</button></div>
+    <p class="fine reveal">※ 掲載社名は伏せ、業界名で記載しています。転載数・広告換算は1配信あたりの実績です。</p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <span class="eyebrow reveal">Process</span>
+    <h2 class="title reveal d1">1年かけて、<br>「話題になる会社」をつくる。</h2>
+    <p class="lead reveal d2">6配信プランの場合の進め方です。キックオフで決めたゴールに向けて、企画から配信までのサイクルを6回まわします。</p>
+    <div class="tl2" id="tl2">
+      <article class="ph2" data-i="0">
+        <button type="button" class="ph2-h" aria-expanded="false"><span class="m">1–2ヶ月目</span><h3>キックオフ</h3><p>ゴール設定と専属チームの構築、年間プランの策定、市場分析。</p><span class="tap">押して詳細を見る<i>＋</i></span></button>
+        <div class="ph2-d"><div class="ph2-in">
+          <ol class="steps"><li><b>ゴール設定</b><span>認知を広げたいのか、信頼の素材をつくりたいのか。PRで目指す方向を一緒に決めます。</span></li>
+          <li><b>専属チームの構築</b><span>貴社専属のディレクターがつき、最後まで同じ担当が伴走します。</span></li>
+          <li><b>市場分析・ターゲティング</b><span>市場とターゲットを整理し、狙うキーワードも設定します。</span></li>
+          <li><b>年間プランの策定</b><span>1年間で配信するテーマと時期を、季節や時流もふまえて組み立てます。</span></li></ol>
+          <div class="outs"><span>この期間のアウトプット</span><em>年間プラン</em><em>市場分析</em><em>KW設定</em></div>
+        </div></div>
+      </article>
+      <article class="ph2 loop open" data-i="1">
+        <button type="button" class="ph2-h" aria-expanded="true"><span class="m">2–11ヶ月目</span><h3>企画から配信までを、6回まわす</h3><p>毎回のレポートを次の企画に活かし、回を重ねるごとに精度を上げていきます。</p><span class="tap">押して詳細を見る<i>＋</i></span></button>
+        <div class="ph2-d"><div class="ph2-in">
+          <div class="cyc" id="cyc">
+            <button type="button" class="on"><small>STEP 1</small>企画立案</button><button type="button"><small>STEP 2</small>調査票作成・実施</button><button type="button"><small>STEP 3</small>リリース・グラフ制作</button><button type="button"><small>STEP 4</small>配信・レポート</button>
+          </div>
+          <div class="cyc-d" id="cycd" aria-live="polite"></div>
+          <div class="reps" id="reps" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><span style="margin-left:6px">配信</span></div>
+        </div></div>
+      </article>
+      <article class="ph2" data-i="2">
+        <button type="button" class="ph2-h" aria-expanded="false"><span class="m">12ヶ月目</span><h3>総括</h3><p>1年の振り返りと、次の方針づくり。</p><span class="tap">押して詳細を見る<i>＋</i></span></button>
+        <div class="ph2-d"><div class="ph2-in">
+          <ol class="steps"><li><b>1年の振り返り</b><span>6配信分のレポートをまとめて、何が効いたのかを整理します。</span></li>
+          <li><b>調査データの活用方法のご提案</b><span>集めた一次データを、ホワイトペーパーや営業資料など、リリース以外にも活かす方法をご提案します。</span></li>
+          <li><b>次の方針づくり</b><span>振り返りをもとに、次の1年の方向性を決めます。</span></li></ol>
+          <div class="outs"><span>この期間のアウトプット</span><em>レポーティング</em><em>活用方法の提案</em></div>
+        </div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section id="price" style="background:var(--paper2)">
+  <div class="wrap">
+    <span class="eyebrow reveal">Price</span>
+    <h2 class="title reveal d1">料金プラン</h2>
+    <p class="lead reveal d2">配信本数に応じた3つのプランをご用意しています。表示はすべて税抜です。</p>
+    <div class="plans">
+      <div class="plan reveal"><h3>4配信プラン</h3><div class="price"><span class="num">200</span><span>万円</span></div><span class="per">1配信あたり 50万円</span><p>まずは調査リリースの手応えを確かめたい企業に。</p><a class="btn btn-line" href="#contact" data-tab="c">相談する</a></div>
+      <div class="plan rec reveal d1"><span class="badge">1年間で育てる</span><h3>6配信プラン</h3><div class="price"><span class="num">300</span><span>万円</span></div><span class="per">1配信あたり 50万円</span><p>キックオフから総括まで、上の進め方で1年伴走します。</p><a class="btn btn-red" href="#contact" data-tab="c">相談する</a></div>
+      <div class="plan reveal d2"><h3>12配信プラン</h3><div class="price"><span class="num">600</span><span>万円</span></div><span class="per">1配信あたり 50万円</span><p>毎月の配信で、話題とドメイン評価を積み上げたい企業に。</p><a class="btn btn-line" href="#contact" data-tab="c">相談する</a></div>
+    </div>
+    <div class="incl reveal">
+      <h4>どのプランにも<br>含まれるもの</h4>
+      <ul><li>市場分析</li><li>ターゲティング</li><li>企画立案</li><li>アンケート調査</li><li>リリース・グラフ制作</li><li>配信アカウント開設</li><li>メディアリスト</li><li>KW設定</li><li>レポーティング</li><li>メディアアプローチ</li></ul>
+    </div>
+    <p class="opt reveal">オプション：ホワイトペーパー制作（15万円〜）、漫画制作（50万円 / 10ページ）など。調査データを営業資料やコンテンツにも活用できます。</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div><span class="eyebrow reveal">FAQ</span><h2 class="title reveal d1">よくある質問</h2><p class="lead reveal d2" style="font-size:15px">ここにない質問は、無料相談でお気軽にどうぞ。</p></div>
+    <div id="qas"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="waves" data-waves="dark" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow reveal">Contact</span>
+      <h2 class="title reveal d1">まずは、どんな数字が<br>ニュースになるか話しましょう。</h2>
+      <p class="lead reveal d2">サービス資料では、調査リリースの仕組み、事例、料金の詳細をまとめています。無料相談では、貴社のテーマで記事になりそうな切り口を一緒に考えます。</p>
+      <ul class="reveal d3"><li><span><b>事例と料金の詳細</b>がわかるサービス資料</span></li><li><span>貴社の業界で<b>響きやすい切り口</b>のご提案</span></li><li><span>調査対象者の<b>絞り込み方</b>のご相談</span></li></ul>
+    </div>
+    <div class="form reveal d1" id="formBox">
+      <div class="ftabs" id="ftabs" role="tablist"><span class="ind"></span><button type="button" role="tab" aria-selected="true" data-t="d">資料ダウンロード</button><button type="button" role="tab" aria-selected="false" data-t="c">無料相談</button></div>
+      <form id="form" novalidate>
+        <div class="row2">
+          <div class="field"><label for="f-co">会社名<em>必須</em></label><input id="f-co" required autocomplete="organization" placeholder="株式会社〇〇"><span class="msg">会社名を入力してください</span></div>
+          <div class="field"><label for="f-nm">お名前<em>必須</em></label><input id="f-nm" required autocomplete="name" placeholder="山田 花子"><span class="msg">お名前を入力してください</span></div>
+        </div>
+        <div class="field"><label for="f-em">メールアドレス<em>必須</em></label><input id="f-em" type="email" required autocomplete="email" placeholder="name@example.co.jp"><span class="msg">メールアドレスの形式で入力してください</span></div>
+        <div class="field"><label for="f-dp">部署</label><select id="f-dp"><option value="">選択してください</option><option>広報・PR</option><option>マーケティング</option><option>経営・事業企画</option><option>その他</option></select></div>
+        <div class="field only-c"><label for="f-tx">ご相談内容</label><textarea id="f-tx" rows="3" placeholder="例：BtoB向けのSaaSで、業界の実態調査をしたい"></textarea></div>
+        <button class="btn btn-red" type="submit" id="submit">資料をダウンロードする<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <p class="priv">デモのため、入力内容はどこにも送信されません。</p>
+      </form>
+      <div class="done" role="status"><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#178A6C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3 style="font:800 20px/1.5 var(--mincho);margin:0 0 6px" id="doneT">受け付けました</h3><p style="margin:0;color:var(--mute);font-size:14px">デモのため送信されません。<br>本番では、ここで資料のダウンロードが始まります。</p><button class="btn btn-line btn-sm" style="margin-top:18px" id="again" type="button">入力画面に戻る</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span class="logo"><img src="logo.png" alt="PRIZMA" width="101" height="24" style="filter:brightness(0) invert(1)"></span><span>株式会社PRIZMA（ゼネラルリンク グループ）｜ このページは社内検討用のデモです</span></div></footer>
+
+<div class="mcta" id="mcta"><a class="btn btn-line" href="#contact" data-tab="c">無料相談</a><a class="btn btn-red" href="#contact" data-tab="d">資料ダウンロード</a></div>
+
+<script>
+/* ---- illustrations drawn by Codex ---- */
+(() => {
+  "use strict";
+
+  const ink = "#13233A";
+  const paper = "#FFFFFF";
+  const background = "#F5F8FA";
+  const gray = "#5B6B7F";
+  const teal = "#026C5F";
+  const green = "#178A6C";
+  const mint = "#12B187";
+  const soft = "#DCEFE8";
+  const pale = "#EDF7F3";
+  const border = "#9CC7BA";
+  let renderCount = 0;
+
+  function ids(name) {
+    const prefix = `art-${name}-${++renderCount}`;
+    return suffix => `${prefix}-${suffix}`;
+  }
+
+  function svg(w, h, content) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" aria-hidden="true" font-family="Arial, sans-serif" font-weight="700" stroke-linecap="round" stroke-linejoin="round">${content}</svg>`;
+  }
+
+  function panel(w, h, fill = paper) {
+    return `<rect y="3" width="${w}" height="${h}" rx="10" fill="${ink}" opacity=".05"/>
+      <rect width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${border}" stroke-width="1.5"/>`;
+  }
+
+  function surface() {
+    return `<rect width="360" height="220" rx="12" fill="${background}"/>`;
+  }
+
+  function chart() {
+    return `<path d="M0 16H96M0 34H96M0 52H96" stroke="#E6EDF1"/>
+      <path d="M0 0V70H96" fill="none" stroke="${gray}" stroke-width="1.5"/>
+      <rect x="9" y="46" width="14" height="24" rx="3" fill="${border}"/>
+      <rect x="30" y="33" width="14" height="37" rx="3" fill="${green}"/>
+      <rect x="51" y="39" width="14" height="31" rx="3" fill="${border}"/>
+      <rect x="72" y="9" width="14" height="61" rx="3" fill="${mint}"/>`;
+  }
+
+  function person(x, y, fill = paper) {
+    return `<g transform="translate(${x} ${y})" fill="${fill}" stroke="${teal}" stroke-width="1.5">
+      <circle cy="-8" r="6"/><path d="M-11 13V9a11 11 0 0 1 22 0v4Z"/>
+    </g>`;
+  }
+
+  function news(label, color) {
+    return `${panel(113, 88)}
+      <rect x="8" y="8" width="97" height="23" rx="8" fill="${color}"/>
+      <text x="16" y="24" font-size="12" letter-spacing="1" fill="${paper}">${label}</text>
+      <rect x="9" y="40" width="35" height="36" rx="8" fill="${soft}"/>
+      <path d="M15 67L23 58L28 62L37 49" fill="none" stroke="${green}" stroke-width="1.5"/>
+      <path d="M52 44H102M52 54H102M52 64H91M52 74H82" stroke="${gray}" stroke-width="1.5"/>`;
+  }
+
+  window.ART = {
+    hero() {
+      const id = ids("hero");
+      const waves = Array.from({ length: 28 }, (_, i) => {
+        const y = 170 + 6 * i;
+        const end = 190 + 9 * i;
+        const dash = i % 4 === 0 ? ' stroke-dasharray="1 4"' : "";
+        return `<path d="M0 ${y} C116 ${78 + 10 * i} 182 ${310 + 6 * i} 302 ${299 + 6 * i}
+          S425 ${end - 5} 560 ${end}"${dash}/>`;
+      }).join("");
+
+      return svg(560, 520, `
+        <defs>
+          <linearGradient id="${id("surface")}" x2="1" y2="1">
+            <stop stop-color="${paper}"/><stop offset="1" stop-color="${background}"/>
+          </linearGradient>
+          <linearGradient id="${id("wave")}">
+            <stop stop-color="#178A6C" stop-opacity="0"/>
+            <stop offset=".38" stop-color="#026C5F" stop-opacity=".18"/>
+            <stop offset=".79" stop-color="#12B187" stop-opacity=".32"/>
+            <stop offset="1" stop-color="#12B187" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="${id("prism")}" x2="1" y2="1">
+            <stop stop-color="#2A8BC8"/><stop offset="1" stop-color="#4CC46B"/>
+          </linearGradient>
+          <filter id="${id("shadow")}" x="-25%" y="-25%" width="150%" height="160%">
+            <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="${ink}" flood-opacity=".12"/>
+          </filter>
+        </defs>
+        <rect width="560" height="520" rx="14" fill="url(#${id("surface")})"/>
+        <g class="wave" fill="none" stroke="url(#${id("wave")})" stroke-width=".85">${waves}</g>
+        <path d="M151 212C173 212 178 248 211 248M328 251H364"
+          fill="none" stroke="${teal}" stroke-width="2"/>
+        <path d="m204 243 7 5-7 5" fill="none" stroke="${teal}" stroke-width="2"/>
+        <g fill="none" stroke-width="2">
+          <path d="M379 242C406 223 396 168 426 153" stroke="#0060A8"/>
+          <path d="M386 255C410 254 420 277 443 278" stroke="${green}"/>
+          <path d="M383 265C423 289 383 388 424 414" stroke="${mint}"/>
+        </g>
+        <g transform="translate(35 136) rotate(-9 66 83)" filter="url(#${id("shadow")})">
+          ${panel(132, 166)}
+          <rect x="12" y="13" width="108" height="23" rx="8" fill="${pale}"/>
+          <text x="21" y="29" fill="${teal}" font-size="12" letter-spacing="1">SURVEY</text>
+          <g transform="translate(18 50)">${chart()}</g>
+          <text x="18" y="146" font-size="16" fill="${ink}">N=1,000</text>
+        </g>
+        <g transform="translate(208 186) rotate(5 69 96)" filter="url(#${id("shadow")})">
+          ${panel(138, 194)}
+          <rect x="11" y="11" width="116" height="49" rx="8" fill="${teal}"/>
+          <text x="20" y="31" fill="${paper}" font-size="17">PRESS</text>
+          <text x="20" y="49" fill="${paper}" font-size="17">RELEASE</text>
+          <path d="M14 73H123M14 82H99M14 160H123M14 170H123M14 180H93"
+            fill="none" stroke="${gray}" stroke-width="1.5"/>
+          <g transform="translate(25 92) scale(.8)">${chart()}</g>
+        </g>
+        <g stroke="#0B4F80" stroke-width="1.5">
+          <path d="M367 220L399 271H347Z" fill="url(#${id("prism")})"/>
+          <path d="M367 220L373 255L399 271L347 271L373 255Z" fill="${paper}" fill-opacity=".30"/>
+        </g>
+        <g class="float">
+          <g transform="translate(422 100) rotate(7 56 44)" filter="url(#${id("shadow")})">
+            ${news("NEWS", "#0B4F80")}
+          </g>
+        </g>
+        <g class="float">
+          <g transform="translate(440 220) rotate(-7 37 75)" filter="url(#${id("shadow")})">
+            <rect width="75" height="150" rx="12" fill="${paper}" stroke="${teal}" stroke-width="2"/>
+            <path d="M28 9H47M29 141H46" stroke="${teal}" stroke-width="1.5"/>
+            <rect x="8" y="19" width="59" height="23" rx="8" fill="${teal}"/>
+            <text x="16" y="35" fill="${paper}" font-size="12">NEWS</text>
+            <rect x="8" y="51" width="59" height="44" rx="8" fill="${soft}"/>
+            <path d="M16 85L29 73L38 80L52 62L60 66" fill="none" stroke="${green}" stroke-width="2"/>
+            <path d="M10 106H65M10 115H65M10 124H52" stroke="${gray}" stroke-width="1.5"/>
+          </g>
+        </g>
+        <g class="float">
+          <g transform="translate(413 379) rotate(6 56 44)" filter="url(#${id("shadow")})">
+            ${news("WEB", green)}
+          </g>
+        </g>
+      `);
+    },
+
+    s1() {
+      let crowd = "";
+      for (const y of [64, 97, 130, 163]) {
+        for (const x of [33, 61, 89, 117]) crowd += person(x, y, soft);
+      }
+      return svg(360, 220, `
+        ${surface()}
+        ${crowd}
+        <path d="M125 102H153M125 121H153M227 111H266" stroke="${ink}" stroke-width="2" stroke-dasharray="4 4"/>
+        <path d="M141 56H240L208 110V149L174 166V110Z" fill="${soft}" stroke="${ink}" stroke-width="2"/>
+        <path d="M141 56H240L232 70H149Z" fill="${paper}" stroke="${ink}" stroke-width="2"/>
+        <path d="M190 80V118M182 110L190 118L198 110" fill="none" stroke="${teal}" stroke-width="2"/>
+        ${person(287, 82, soft)}${person(319, 112, soft)}${person(287, 142, soft)}
+      `);
+    },
+
+    s2() {
+      return svg(360, 220, `
+        ${surface()}
+        <g transform="translate(44 39)">${panel(260, 136, soft)}</g>
+        <g transform="translate(72 52) rotate(-9 56 58)">
+          ${panel(112, 116)}
+          <path d="M12 17H97" stroke="${teal}" stroke-width="6"/>
+          <g transform="translate(13 32) scale(.9)">${chart()}</g>
+        </g>
+        <g transform="translate(164 39) rotate(8 54 69)">
+          ${panel(108, 138)}
+          <path d="M12 18H94" stroke="${teal}" stroke-width="6"/>
+          <path d="M12 34H94M12 44H94M12 54H83M12 72H94M12 82H92M12 92H74M12 110H94M12 120H69"
+            stroke="${ink}" stroke-width="2"/>
+          <path d="M29 48L34 39L41 49M12 94L72 90M83 101L89 107L100 94"
+            fill="none" stroke="#0060A8" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(300 96) rotate(31)">
+          <path d="M0 0H12V73L6 91L0 73Z" fill="${border}" stroke="${ink}" stroke-width="2"/>
+          <path d="M0 73H12L6 91Z" fill="${paper}" stroke="${ink}" stroke-width="2"/>
+          <path d="M0 14H12" stroke="${ink}" stroke-width="2"/>
+        </g>
+      `);
+    },
+
+    s3() {
+      const icons = [
+        "M12 30L28 14L33 19L17 35L11 36ZM24 18L29 23",
+        "M12 13H33V35H12ZM16 20L19 23L25 17M16 29H29",
+        "M11 12V35H34M16 30V24M23 30V16M30 30V20",
+        "M14 11H27L33 17V36H14ZM27 11V18H33M18 23H29M18 29H29",
+        "M11 20L33 13L28 35L21 27L33 13M21 27L11 20"
+      ];
+      const stages = icons.map((icon, i) => `
+        <g transform="translate(${24 + i * 66} ${i % 2 ? 132 : 121})">
+          ${panel(47, 47, i === 4 ? soft : paper)}
+          <path d="${icon}" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>`).join("");
+      return svg(360, 220, `
+        ${surface()}
+        <path d="M47 143L113 155L179 143L245 155L311 143M179 88V143"
+          fill="none" stroke="${green}" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="179" cy="61" r="32" fill="${soft}" stroke="${ink}" stroke-width="2"/>
+        <g transform="translate(179 60) scale(1.42)">${person(0, 0)}</g>
+        ${stages}
+      `);
+    },
+
+    s4() {
+      return svg(360, 220, `
+        ${surface()}
+        <path d="M179 110L67 60M179 110L69 162M179 110L291 60M179 110L292 163"
+          fill="none" stroke="${teal}" stroke-width="2"/>
+        <path d="M116 82h1M116 140h1M243 82h1M242 140h1"
+          stroke="${mint}" stroke-width="6" stroke-linecap="round"/>
+        <g transform="translate(142 72)">
+          ${panel(74, 74, soft)}
+          <path d="M17 58H57M23 58V21H51V58M30 29H34M40 29H44M30 38H34M40 38H44M34 58V47H40V58"
+            fill="none" stroke="${ink}" stroke-width="2"/>
+        </g>
+        <g transform="translate(43 36)">${panel(48, 48)}${person(24, 24)}</g>
+        <g transform="translate(268 139)">${panel(48, 48)}${person(24, 24)}</g>
+        <g transform="translate(267 36)">
+          ${panel(48, 48)}
+          <path d="M10 11H38V37H10ZM15 17H33M15 23H33M15 29H26" fill="none" stroke="${ink}" stroke-width="2"/>
+        </g>
+        <g transform="translate(45 138)">
+          ${panel(48, 48)}
+          <path d="M10 13H38V32H25L17 38V32H10Z" fill="${soft}" stroke="${ink}" stroke-width="2"/>
+          <path d="M16 20H31M16 25H28" stroke="${ink}" stroke-width="2"/>
+        </g>
+      `);
+    },
+
+    problem() {
+      const id = ids("problem");
+      const sheets = [
+        [41, 75, -18], [89, 104, 13], [145, 71, -14], [40, 160, 8],
+        [97, 178, -10], [157, 148, 15], [76, 265, -10], [92, 253, -3],
+        [112, 241, 5], [333, 89, -12], [396, 115, 12], [413, 178, -11],
+        [331, 221, 13], [346, 237, 7], [365, 246, -4], [379, 258, 6]
+      ].map(([x, y, angle], i) => `
+        <g transform="translate(${x} ${y}) rotate(${angle} 42 27)" opacity=".78">
+          <rect width="84" height="54" rx="8" fill="${[background, "#E6EDF1", "#D3DEE5"][i % 3]}"
+            stroke="#A8BAC8" stroke-width="1.5"/>
+          <path d="M10 11H57M10 22H73M10 30H73M10 38H63M10 45H47" stroke="${gray}" stroke-width="1.5"/>
+        </g>`).join("");
+
+      return svg(520, 360, `
+        <defs>
+          <radialGradient id="${id("halo")}">
+            <stop stop-color="${mint}" stop-opacity=".45"/>
+            <stop offset="1" stop-color="${mint}" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="${id("sheet")}" x2="1" y2="1">
+            <stop stop-color="${pale}"/><stop offset="1" stop-color="#66D8AD"/>
+          </linearGradient>
+        </defs>
+        <rect width="520" height="360" rx="14" fill="${ink}"/>
+        ${sheets}
+        <ellipse cx="265" cy="169" rx="122" ry="109" fill="url(#${id("halo")})"/>
+        <path d="M192 118L180 105M202 105L198 89M311 95L321 81M328 110L344 102M298 237L307 253M226 246L216 261"
+          fill="none" stroke="#66D8AD" stroke-width="1.5"/>
+        <g transform="translate(205 104) rotate(-12 53 62)">
+          <rect width="106" height="124" rx="10" fill="url(#${id("sheet")})" stroke="#A8F2D0" stroke-width="2"/>
+          <rect x="11" y="11" width="84" height="15" rx="7.5" fill="${teal}"/>
+          <path d="M12 36H94M12 45H85M12 54H92M12 74H94M12 83H94M12 92H86M12 101H68"
+            stroke="${teal}" stroke-width="1.5"/>
+        </g>
+        <g transform="translate(286 151)">
+          <rect x="42" y="-6" width="85" height="12" rx="6" transform="rotate(43)"
+            fill="#0B4F80" stroke="${soft}" stroke-width="2"/>
+          <circle r="51" fill="${paper}" fill-opacity=".13" stroke="${soft}" stroke-width="2"/>
+          <circle r="47" fill="none" stroke="#66D8AD" stroke-width="1.5"/>
+          <path d="M-37 -10Q-30 -32 -12 -38" fill="none" stroke="${paper}" stroke-width="2"/>
+        </g>
+      `);
+    }
+  };
+})();
+
+</script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* header & mobile CTA */
+const onScroll = () => {
+  const y = scrollY;
+  $('#hdr').classList.toggle('stuck', y > 10);
+  const c = $('#contact').getBoundingClientRect().top;
+  $('#mcta').classList.toggle('show', y > 600 && c > innerHeight * .6);
+  let cur = null;
+  ['what', 'strength', 'results', 'process', 'price', 'faq'].forEach(id => { if (document.getElementById(id).getBoundingClientRect().top < 140) cur = id; });
+  $$('.gnav a').forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + cur));
+};
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+$('#burger').onclick = () => { const o = document.body.classList.toggle('menu-open'); $('#burger').setAttribute('aria-expanded', o); $('#burger').setAttribute('aria-label', o ? 'メニューを閉じる' : 'メニューを開く'); };
+$$('#drawer a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); $('#burger').setAttribute('aria-expanded', false); }));
+
+
+/* PRIZMA waves (motif from the brand deck) */
+function waves(kind) {
+  const W = 1440, H = 520, n = kind === 'dark' ? 26 : 34, id = 'wg' + kind;
+  let out = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#0060A8" stop-opacity="0"/><stop offset=".35" stop-color="#178A6C" stop-opacity=".55"/><stop offset="1" stop-color="#12B187" stop-opacity=".9"/></linearGradient></defs>`;
+  for (let i = 0; i < n; i++) {
+    const t = i / n, a = 60 + 140 * t, y = 300 + 60 * Math.sin(t * 3);
+    const d = `M-80 ${y + 120 * t} C ${360} ${y - a}, ${720} ${y + a * 1.2}, ${1080} ${y - a * .4} S ${1440} ${y - 160 + 90 * t}, ${1540} ${y - 120}`;
+    out += `<path d="${d}" fill="none" stroke="url(#${id})" stroke-width="${i % 3 ? .7 : 1.1}" ${i % 2 ? 'stroke-dasharray="1.5 4"' : ''} opacity="${.25 + .6 * t}" style="animation-delay:${-i * .4}s"/>`;
+  }
+  return out + '</svg>';
+}
+$$('[data-waves]').forEach(el => el.innerHTML = waves(el.dataset.waves));
+
+/* hero feed */
+const times = ['09:00', '09:02', '09:03', '09:05', '09:06', '09:08', '09:10', '09:11', '09:13', '09:14'];
+const items = times.map(t => `<div class="ritem"><div class="th"></div><div class="ln"><i></i><i></i></div><time>${t}</time></div>`).join('');
+
+
+/* counters */
+function countUp(el) {
+  const to = +el.dataset.count, fmt = n => n.toLocaleString('ja-JP');
+  if (reduce) { el.textContent = fmt(to); return; }
+  const t0 = performance.now(), d = 1400;
+  const step = t => { const p = Math.max(0, Math.min(1, (t - t0) / d)), e = 1 - Math.pow(1 - p, 4); el.textContent = fmt(Math.round(to * e)); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll?.('[data-count]').forEach(countUp);
+  if (e.target.matches('[data-count]')) countUp(e.target);
+  io.unobserve(e.target);
+}), { threshold: .18 });
+$$('.reveal').forEach(el => io.observe(el));
+$$('[data-count]').forEach(el => { if (!el.closest('.reveal')) io.observe(el); });
+
+
+/* art (drawn by Codex) */
+$('#artHero').innerHTML = ART.hero();
+$('#artProb').innerHTML = ART.problem();
+$$('[data-art]').forEach(el => el.innerHTML = ART[el.dataset.art]());
+
+/* angles v3 */
+const ANG = [
+  ['時流・季節性', 'いま話題の出来事や季節の行事に合わせて、数字を出すタイミングを設計します。', [
+    ['年末の大掃除、「やらない派」が初めて過半数に', ['やる', 'やらない', '未定'], 1],
+    ['新生活の準備、いちばんお金をかけたのは「家具」より「スマホ」', ['家具', 'スマホ', '家電'], 1],
+    ['夏休みの予定、「近場で過ごす」が前年より増加', ['遠出', '近場', '家'], 1]]],
+  ['意外性', '思い込みを裏切る結果は、それだけで見出しになります。', [
+    ['「紙の手帳」を使う20代、50代より多い結果に', ['20代', '30代', '50代'], 0],
+    ['在宅勤務の日も、始業前に一度は出社している人が3割', ['毎回', '時々', 'なし'], 0],
+    ['「朝型」を自認する大学生、社会人より多い', ['大学生', '社会人'], 0]]],
+  ['逆説・対立', '対立する立場を並べると、読者が自分ごととして読み進めます。', [
+    ['「出社派」と「在宅派」、生産性の自己評価に差はなし', ['出社派', '在宅派'], -1],
+    ['「現金派」と「キャッシュレス派」、ムダ遣いが多いのはどっち？', ['現金', 'キャッシュレス'], 1],
+    ['上司と部下、「会議が多すぎる」と感じているのはどちら？', ['上司', '部下'], 1]]],
+  ['地域性', '地域ごとの違いは、地方紙やローカルメディアの関心を集めます。', [
+    ['朝ごはんにパンを選ぶ人、都道府県で最大2倍の差', ['A県', 'B県', 'C県'], 0],
+    ['「雪の日も車で通勤」、地域で割合に大きな差', ['北', '中', '南'], 0],
+    ['お雑煮の「丸もち」と「角もち」、境目はどこ？', ['東', '西'], 1]]],
+  ['話題性', 'すでに盛り上がっている話題に、数字で裏付けを与えます。', [
+    ['SNSで話題の「〇〇活」、実際に経験した人は何割？', ['ある', 'ない'], 0],
+    ['話題の「AI相談」、仕事で使ったことがある人は？', ['ある', 'ない'], 0],
+    ['流行の「推し活」、月にかける金額の平均は', ['〜1万', '〜3万', '3万〜'], 1]]],
+  ['社会性・公益性', '社会課題に光を当てる調査は、大手メディアにも取り上げられやすくなります。', [
+    ['介護と仕事の両立、「職場に相談できない」が6割', ['できる', 'できない'], 1],
+    ['防災グッズ、「何も備えていない」家庭が3割', ['十分', '一部', 'なし'], 2],
+    ['物価高で、子どもの習い事を減らした家庭は', ['減らした', '変化なし'], 0]]],
+  ['新規性・独自性', 'まだ誰も聞いていない対象者・問いそのものが価値になります。', [
+    ['業界初、〇〇職1,000人に聞いた「本当の残業時間」', ['〜10h', '〜20h', '20h〜'], 2],
+    ['従業員50人以下の経営者に聞いた「助成金」のリアル', ['使った', '未使用'], 0],
+    ['夜勤のある看護職に聞く「睡眠の工夫」', ['工夫あり', 'なし'], 0]]],
+  ['最上級・希少性', 'ランキングや「最も〜」は、記事タイトルに直結する形式です。', [
+    ['「もらって嬉しい手土産」1位は意外なあの定番', ['1位', '2位', '3位'], 0],
+    ['「最も眠い曜日」ランキング、1位は月曜ではなかった', ['月', '水', '金'], 1],
+    ['新社会人が「最も役立った」研修は', ['1位', '2位', '3位'], 0]]],
+  ['画像・映像', 'グラフや図解は、SNSでの拡散やテレビでの紹介にもつながります。', [
+    ['ひと目でわかる、世代別「スマホの使い方」マップ', ['10代', '30代', '50代'], 0],
+    ['グラフで見る、10年で変わった「通勤時間」', ['10年前', '今'], 1],
+    ['図解：在宅勤務の1日の過ごし方', ['仕事', '家事', '休憩'], 0]]]
+];
+$('#chips').innerHTML = ANG.map((a, i) => `<button type="button" aria-pressed="false">${a[0]}</button>`).join('');
+const d = new Date(); $('#pdate').textContent = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+let curA = 1, curE = 0, userTouched = false, autoT = null;
+const seenSet = new Set();
+function seed(i, e, k) { return 30 + ((i * 37 + e * 53 + k * 29) % 55); }
+function renderPaper(anim) {
+  const [name, desc, exs] = ANG[curA], [hl, labels, hi] = exs[curE];
+  $$('#chips button').forEach((b, k) => b.setAttribute('aria-pressed', k === curA));
+  $('#ptag').textContent = '切り口：' + name;
+  const words = hl.split(/(?<=[、，？])/);
+  $('#ph').innerHTML = words.map((w, k) => `<span class="w" style="animation-delay:${anim && !reduce ? k * .08 : 0}s">${w}</span>`).join('');
+  $('#pp').textContent = desc;
+  $('#pidx').textContent = `${curE + 1}/${exs.length}`;
+  $('#pchart').innerHTML = labels.map((l, k) => `<div class="${k === hi ? 'hi' : ''}"><i></i><small>${l}</small></div>`).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('#pchart i').forEach((el, k) => el.style.height = (k === hi ? 90 : seed(curA, curE, k)) + '%')));
+  if (userTouched) { seenSet.add(curA); $$('#chips button')[curA].classList.add('seen'); }
+  const n = seenSet.size;
+  $('#seenBar').style.width = (n / 9 * 100) + '%';
+  $('#seenTxt').textContent = n === 9 ? '9つすべての切り口を見ました 🎉' : `${n} / 9 の切り口を見ました`;
+  $('.seen').classList.toggle('done', n === 9);
+}
+function stopAuto() { userTouched = true; clearInterval(autoT); $('#autobar').classList.add('off'); $('#chips').classList.remove('hint'); }
+function runBar() { const b = $('#autobar'); b.classList.remove('run'); void b.offsetWidth; b.classList.add('run'); }
+$$('#chips button').forEach((b, i) => b.onclick = () => { stopAuto(); curA = i; curE = 0; renderPaper(true); });
+$('#pnext').onclick = () => { stopAuto(); curE = (curE + 1) % ANG[curA][2].length; renderPaper(true); };
+$('#pshuf').onclick = () => { stopAuto(); let a; do { a = Math.floor(Math.random() * 9); } while (a === curA); curA = a; curE = Math.floor(Math.random() * 3); renderPaper(true); };
+renderPaper(false);
+new IntersectionObserver((es, o) => es.forEach(e => {
+  if (!e.isIntersecting || userTouched || autoT) return;
+  $('#chips').classList.add('hint'); runBar();
+  if (!reduce) autoT = setInterval(() => { if (userTouched) return; curA = (curA + 1) % 9; curE = 0; renderPaper(true); runBar(); }, 4500);
+}), { threshold: .4 }).observe($('.angles'));
+
+/* requirements v3 */
+$$('.ndots').forEach(el => el.innerHTML = '<i></i>'.repeat(100));
+$$('.net').forEach(el => {
+  const pts = [[8, 10], [30, 4], [70, 6], [92, 14], [12, 60], [36, 66], [64, 64], [90, 58], [50, 2]];
+  el.innerHTML = '<svg viewBox="0 0 100 70" preserveAspectRatio="none">' + pts.map(([x, y]) => `<line x1="50" y1="35" x2="${x}" y2="${y}"/>`).join('') + '</svg>' +
+    pts.map(([x, y], k) => `<i style="left:calc(${x}% - 5px);top:calc(${y / 70 * 100}% - 5px);transition-delay:${.4 + k * .06}s"></i>`).join('') + '<i class="c"></i>';
+});
+const rqIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; const el = e.target; rqIO.unobserve(el);
+  if (el.dataset.rq === 'n') { const ds = el.querySelectorAll('.ndots i'); ds.forEach((x, k) => setTimeout(() => x.classList.add('on'), reduce ? 0 : k * 14)); }
+  if (el.dataset.rq === 'a') { setTimeout(() => el.classList.add('flip'), 900); if (!reduce) setInterval(() => el.classList.toggle('flip'), 3200); }
+}), { threshold: .4 });
+$$('.rq').forEach(el => rqIO.observe(el));
+
+/* cases v3: accordion */
+$$('.case.acc').forEach(c => {
+  const h = c.querySelector('.case-h');
+  h.addEventListener('click', () => {
+    const open = !c.classList.contains('open');
+    $$('.case.acc.open').forEach(o => { if (o !== c) { o.classList.remove('open'); o.querySelector('.case-h').setAttribute('aria-expanded', false); o.querySelector('.more').firstChild.textContent = '詳しく見る'; } });
+    c.classList.toggle('open', open); h.setAttribute('aria-expanded', open);
+    c.querySelector('.more').firstChild.textContent = open ? '閉じる' : '詳しく見る';
+    if (open) setTimeout(() => { const r = c.getBoundingClientRect(); if (r.top < 80 || r.top > innerHeight * .5) scrollTo({ top: scrollY + r.top - 100, behavior: reduce ? 'auto' : 'smooth' }); }, 80);
+  });
+});
+$('#moreCases').onclick = e => { const g = $('.rgrid'); const o = !g.classList.contains('all'); g.classList.toggle('all', o); e.currentTarget.setAttribute('aria-expanded', o); e.currentTarget.textContent = o ? '事例をたたむ' : 'ほかの事例も見る（＋2件）';  };
+$$('.dlink').forEach(a => a.addEventListener('click', () => { setTab('d'); $('#formBox').classList.remove('sent'); }));
+
+/* process v3: expanding panels */
+$$('.ph2').forEach(p => p.querySelector('.ph2-h').addEventListener('click', () => {
+  if (p.classList.contains('open')) return;
+  $$('.ph2').forEach(o => { const on = o === p; o.classList.toggle('open', on); o.querySelector('.ph2-h').setAttribute('aria-expanded', on); });
+}));
+const CYC = [
+  ['企画立案', 'メディアに響く9つの切り口から、毎回のテーマと見出しの狙いを決めます。前回のレポートの学びもここに活かします。', ['9つの切り口', '前回レポートの反映']],
+  ['調査票の作成と調査の実施', '伝えたい結論から逆算して設問をつくり、1,520万人のモニターから対象者を絞って調査します。広い層ならN=1,000が目安です。', ['N=1,000が目安', '42項目で絞り込み']],
+  ['リリースとグラフの制作', '集計・クロス集計の結果から、記事になる原稿とグラフを制作します。', ['原稿', 'グラフ', 'クロス集計']],
+  ['配信とレポート', '約1万媒体から約300媒体を手作業で選んで配信し、転載状況をレポートにまとめます。', ['約300媒体を選定', 'レポーティング']]
+];
+function showCyc(i) {
+  $$('#cyc button').forEach((b, k) => b.classList.toggle('on', k === i));
+  const [t, p, tags] = CYC[i];
+  const el = $('#cycd'); el.classList.remove('sw'); void el.offsetWidth; el.classList.add('sw');
+  el.innerHTML = `<h5>STEP ${i + 1}　${t}</h5><p>${p}</p>${tags.map(x => `<span class="chip2">${x}</span>`).join('')}`;
+}
+$$('#cyc button').forEach((b, i) => b.addEventListener('click', () => showCyc(i)));
+showCyc(0);
+const reps = $$('#reps i'); let rp = 0;
+setInterval(() => { reps.forEach((r, k) => r.classList.toggle('on', k <= rp)); rp = (rp + 1) % 7; }, 900);
+
+/* faq */
+const QA = [
+  ['どんな業界でも調査リリースはできますか？', 'BtoB・BtoCを問わず支援しています。1,520万人のモニターから42項目の属性で対象者を絞り込めるため、ニッチな業界のテーマでも調査を設計できます。'],
+  ['アンケートの対象者は、どのくらいの人数が必要ですか？', '広い層を対象にする場合は、N=1,000が目安です。対象者が限られる場合は、伝えたい結論から逆算して、無理のない設計をご提案します。'],
+  ['調査の企画から自社でやる必要はありますか？', 'ありません。企画、調査設計、集計、グラフ、原稿、配信、レポートまで、専属ディレクターが一気通貫で担当します。'],
+  ['どのくらいメディアに掲載されますか？', '支援したリリースの平均転載数は60以上で、100前後に届く事例もあります。ただし掲載はメディアの判断によるため、件数をお約束するものではありません。'],
+  ['調査データは、リリース以外にも使えますか？', 'はい。調査結果は自社だけの一次データとして、ホワイトペーパーや営業資料、オウンドメディアの記事などに活用できます。ホワイトペーパー制作はオプションでも承ります。'],
+  ['料金には何が含まれますか？', '市場分析、ターゲティング、企画立案、アンケート調査、リリース・グラフ制作、配信アカウント開設、メディアリスト、KW設定、レポーティング、メディアアプローチが含まれます（税抜：4配信200万円〜）。']
+];
+$('#qas').innerHTML = QA.map(([q, a], i) => `<div class="qa reveal"><button type="button" aria-expanded="false" aria-controls="qa${i}">${q}</button><div class="a" id="qa${i}" role="region"><div><p>${a}</p></div></div></div>`).join('');
+$$('#qas .qa').forEach(el => io.observe(el));
+$$('.qa button').forEach(b => b.onclick = () => { const q = b.parentElement, o = !q.classList.contains('open'); q.classList.toggle('open', o); b.setAttribute('aria-expanded', o); });
+
+/* form */
+function setTab(t) {
+  const c = t === 'c';
+  $('#formBox').classList.toggle('c', c); $('#ftabs').classList.toggle('r', c);
+  $$('#ftabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+  $('#submit').firstChild.textContent = c ? '無料相談を申し込む' : '資料をダウンロードする';
+  $('#doneT').textContent = c ? 'ご相談を受け付けました' : '資料のご請求を受け付けました';
+}
+$$('#ftabs button').forEach(b => b.onclick = () => setTab(b.dataset.t));
+$$('[data-tab]').forEach(a => a.addEventListener('click', () => { setTab(a.dataset.tab); $('#formBox').classList.remove('sent'); }));
+const check = el => { const f = el.closest('.field'); const ok = el.checkValidity() && el.value.trim() !== '' || !el.required; f.classList.toggle('err', !ok); el.setAttribute('aria-invalid', !ok); return ok; };
+$$('#form [required]').forEach(el => { el.addEventListener('blur', () => check(el)); el.addEventListener('input', () => el.closest('.field').classList.contains('err') && check(el)); });
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  const bad = $$('#form [required]').filter(el => !check(el));
+  if (bad.length) { bad[0].focus(); return; }
+  $('#formBox').classList.add('sent');
+};
+$('#again').onclick = () => { $('#formBox').classList.remove('sent'); $('#form').reset(); };
+setTab('d');
+</script>
+</body>
+</html>
